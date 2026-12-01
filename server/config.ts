@@ -5,6 +5,8 @@ const production = process.env.NODE_ENV === 'production'
 
 const Roles = {
   ACTIVITY_HUB: 'ROLE_ACTIVITY_HUB',
+  MIGRATE_ACTIVITIES: 'ROLE_MIGRATE_ACTIVITIES',
+  MIGRATE_APPOINTMENTS: 'ROLE_MIGRATE_APPOINTMENTS',
 }
 
 const toBoolean = (value: string): boolean => {
@@ -266,6 +268,22 @@ export default {
     {
       route: '/activities/change-of-circumstances',
       roles: [Roles.ACTIVITY_HUB],
+    },
+    {
+      route: '/activities/suspensions',
+      roles: [Roles.ACTIVITY_HUB],
+    },
+    {
+      route: '/activities/prisoner-allocations',
+      roles: [Roles.ACTIVITY_HUB],
+    },
+    {
+      route: '/activities/non-associations',
+      roles: [Roles.ACTIVITY_HUB],
+    },
+    {
+      route: '/activities/admin',
+      roles: [Roles.MIGRATE_ACTIVITIES, Roles.MIGRATE_APPOINTMENTS],
     },
   ] as RouteAuth[],
   spikesFeatureToggleEnabled: toBoolean(get('SPIKES_FEATURE_TOGGLE_ENABLED', 'false')),
