@@ -1,3 +1,4 @@
+import { AuditService } from '@ministryofjustice/hmpps-audit-client'
 import services from './index'
 import UserService from './userService'
 import PrisonService from './prisonService'
@@ -16,11 +17,16 @@ import CourtBookingService from './courtBookingService'
 import ProbationBookingService from './probationBookingService'
 import TokenStore from '../data/tokenStore'
 
+jest.mock('../data/redisClient', () => ({
+  createRedisClient: () => ({ on: jest.fn() }),
+}))
+
 describe('Services', () => {
   test('The correct services are instantiated', () => {
     const servicesList = services()
 
-    expect(Object.values(servicesList).length).toBe(17)
+    expect(Object.values(servicesList).length).toBe(18)
+    expect(servicesList.auditService).toBeInstanceOf(AuditService)
     expect(servicesList.userService).toBeInstanceOf(UserService)
     expect(servicesList.prisonService).toBeInstanceOf(PrisonService)
     expect(servicesList.ukBankHolidayService).toBeInstanceOf(BankHolidayService)
