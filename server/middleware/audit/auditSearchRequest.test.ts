@@ -9,7 +9,12 @@ describe('auditSearchRequest', () => {
     auditService: { logAuditEvent },
     applicationInfo: { gitRef: 'abc123' },
   } as unknown as Services
-  const middleware = auditSearchRequest({ services, page: 'SEARCH_PRISONERS' })
+  const middleware = auditSearchRequest({
+    services,
+    page: 'SEARCH_PRISONERS',
+    phrase: 'search for prisoners',
+    dataTypes: ['prisoner names', 'prisoner numbers'],
+  })
   const res = {
     locals: { user: { username: 'BLOGGSJ', roles: ['ROLE_ACTIVITY_HUB'], activeCaseLoadId: 'RSI' } },
   } as unknown as Response
@@ -43,6 +48,8 @@ describe('auditSearchRequest', () => {
 
   it.each([
     { description: 'missing', body: {} },
+    { description: 'empty', body: { searchTerm: '' } },
+    { description: 'whitespace only', body: { searchTerm: '  ' } },
     { description: 'an array', body: { searchTerm: ['first', 'second'] } },
     { description: 'an object', body: { searchTerm: { value: 'A1234BC' } } },
     { description: 'only in the query string', body: undefined, query: { searchTerm: 'A1234BC' } },
