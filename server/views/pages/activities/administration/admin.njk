@@ -5,6 +5,8 @@
 {% set pageId = 'activities-admin-page' %}
 {% set hardBackLinkHref = "/activities" %}
 {% set hardBackLinkText = "Back to all activities, unlock and attendance tasks" %}
+{% set canManageActivities = 'ROLE_MIGRATE_ACTIVITIES' in user.roles %}
+{% set canManageAppointments = 'ROLE_MIGRATE_APPOINTMENTS' in user.roles %}
 
 {% block heading %}
     <h1 class="govuk-heading-l">Activities Administration</h1>
@@ -12,7 +14,7 @@
 
 {% block content %}
     <div class="card-group govuk-grid-row">
-        {% if 'ROLE_MIGRATE_ACTIVITIES' in user.roles or 'ROLE_MIGRATE_APPOINTMENTS' in user.roles %} 
+        {% if canManageActivities %} 
             <div class="govuk-grid-column-one-third card-group__item">
                 {{ card({
                     "href": "/activities/admin/regime",
@@ -23,7 +25,7 @@
                 }) }}
             </div>
         {% endif %}
-        {% if 'ROLE_MIGRATE_ACTIVITIES' in user.roles or 'ROLE_MIGRATE_APPOINTMENTS' in user.roles %} 
+        {% if canManageAppointments %} 
             <div class="govuk-grid-column-one-third card-group__item">
                 {{ card({
                     "href": "/activities/admin/appointment-summary",
@@ -34,7 +36,7 @@
                 }) }}
             </div>
         {% endif %}
-        {% if 'ROLE_MIGRATE_ACTIVITIES' in user.roles or 'ROLE_MIGRATE_APPOINTMENTS' in user.roles %} 
+        {% if canManageActivities %} 
             <div class="govuk-grid-column-one-third card-group__item">
                 {{ card({
                     "href": "/activities/admin/prison-pay-bands",

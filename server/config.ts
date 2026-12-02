@@ -285,6 +285,31 @@ export default {
       route: '/activities/admin',
       roles: [Roles.MIGRATE_ACTIVITIES, Roles.MIGRATE_APPOINTMENTS],
     },
+    {
+      route: '/activities/admin/regime',
+      roles: [Roles.MIGRATE_ACTIVITIES],
+    },
+    {
+      route: '/activities/admin/prison-pay-bands',
+      roles: [Roles.MIGRATE_ACTIVITIES],
+    },
+    {
+      route: '/activities/admin/add-prison-pay-band',
+      roles: [Roles.MIGRATE_ACTIVITIES],
+    },
+    {
+      route: '/activities/admin/update-prison-pay-band',
+      roles: [Roles.MIGRATE_ACTIVITIES],
+    },
+
+    {
+      route: '/activities/admin/appointment-summary',
+      roles: [Roles.MIGRATE_APPOINTMENTS],
+    },
+    {
+      route: '/activities/admin/appointment-preview',
+      roles: [Roles.MIGRATE_APPOINTMENTS],
+    },
   ] as RouteAuth[],
   spikesFeatureToggleEnabled: toBoolean(get('SPIKES_FEATURE_TOGGLE_ENABLED', 'false')),
   appointmentMultipleAttendanceToggleEnabled: toBoolean(
