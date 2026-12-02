@@ -8,7 +8,7 @@ describe('auditSearchRequest', () => {
   const services = {
     auditService: { logAuditEvent },
     applicationInfo: { gitRef: 'abc123' },
-  } as AuditDependencies
+  } as unknown as AuditDependencies
   const middleware = auditSearchRequest({
     services,
     page: 'SEARCH_PRISONERS',

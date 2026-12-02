@@ -6,9 +6,9 @@ describe('logAuditEvent', () => {
   const services = {
     auditService: { logAuditEvent: publish },
     applicationInfo: { gitRef: 'abc123' },
-  } as AuditDependencies
+  } as unknown as AuditDependencies
   const req = { id: 'request-123' } as Request
-  const res = { locals: { user: { username: 'BLOGGSJ', activeCaseLoadId: 'RSI' } } } as Response
+  const res = { locals: { user: { username: 'BLOGGSJ', activeCaseLoadId: 'RSI' } } } as unknown as Response
 
   beforeEach(() => {
     publish.mockClear()
