@@ -3,11 +3,13 @@
 
 generic-service:
   replicaCount: 2
+  serviceAccountName: 'hmpps-activities-management'
 
   ingress:
     host: activities-dev.prison.service.justice.gov.uk
 
   env:
+    AUDIT_ENABLED: 'true'
     INGRESS_URL: "https://activities-dev.prison.service.justice.gov.uk"
     DPS_HOME_PAGE_URL: "https://dps-dev.prison.service.justice.gov.uk"
     PRISONER_WORK_ACTIVITIES_URL: "https://digital-dev.prison.service.justice.gov.uk"
@@ -41,6 +43,10 @@ generic-service:
     PLANNED_DOWNTIME_START_TIME: "9am"
     PLANNED_DOWNTIME_END_TIME: "11am"
     JOURNEY_DATA_TOKEN_DURATION_HOURS: 8
+
+  namespace_secrets:
+    sqs-hmpps-audit-secret:
+      AUDIT_SQS_QUEUE_URL: sqs_queue_url
 
   allowlist:
     accessibility-audit: 5.181.59.114/32
