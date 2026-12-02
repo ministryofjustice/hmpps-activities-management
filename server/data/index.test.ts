@@ -12,6 +12,10 @@ import AlertsApiClient from './alertsApiClient'
 import LocationsInsidePrisonApiClient from './locationsInsidePrisonApiClient'
 import TokenStore from './tokenStore'
 
+jest.mock('./redisClient', () => ({
+  createRedisClient: () => ({ on: jest.fn() }),
+}))
+
 describe('DataAccess', () => {
   test('The correct rest clients are instantiated', () => {
     const clients = dataAccess()
