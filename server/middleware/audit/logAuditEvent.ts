@@ -3,14 +3,21 @@ import type { Request, Response } from 'express'
 import type { ServiceUser } from '../../@types/express'
 import type { Services } from '../../services'
 
+export type AuditDependencies = {
+  auditService: Services['auditService']
+  applicationInfo: Services['applicationInfo']
+}
+
 type EventDescription = {
   phrase: string
   dataTypes: readonly string[]
   counts?: Readonly<Record<string, number>>
 } & ({ outcome: 'ATTEMPT' | 'SUCCESS' } | { outcome: 'FAILURE'; status: number })
 
-type RequestAuditEvent = Pick<AuditEvent, 'subjectType' | 'subjectId'> & {
+type RequestAuditEvent = {
   name: string
+  subjectType?: AuditEvent['subjectType']
+  subjectId?: AuditEvent['subjectId']
   description: EventDescription
 }
 
@@ -28,9 +35,9 @@ function describeEvent(description: EventDescription, prisonCode?: string): stri
 }
 
 export default function logAuditEvent(
-  { auditService, applicationInfo }: Pick<Services, 'auditService' | 'applicationInfo'>,
-  req: Pick<Request, 'id'>,
-  res: Pick<Response, 'locals'>,
+  { auditService, applicationInfo }: AuditDependencies,
+  req: Request,
+  res: Response,
   { name, subjectType, subjectId, description }: RequestAuditEvent,
 ): Promise<void> {
   const { user } = res.locals

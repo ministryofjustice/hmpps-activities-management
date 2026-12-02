@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
-import type { Services } from '../../services'
 import auditSearchRequest from './auditSearchRequest'
+import type { AuditDependencies } from './logAuditEvent'
 
 describe('auditSearchRequest', () => {
   const logAuditEvent = jest.fn()
@@ -8,7 +8,7 @@ describe('auditSearchRequest', () => {
   const services = {
     auditService: { logAuditEvent },
     applicationInfo: { gitRef: 'abc123' },
-  } as unknown as Services
+  } as AuditDependencies
   const middleware = auditSearchRequest({
     services,
     page: 'SEARCH_PRISONERS',

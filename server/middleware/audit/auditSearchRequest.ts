@@ -1,6 +1,5 @@
 import type { RequestHandler } from 'express'
-import type { Services } from '../../services'
-import logAuditEvent from './logAuditEvent'
+import logAuditEvent, { type AuditDependencies } from './logAuditEvent'
 
 export default function auditSearchRequest({
   services,
@@ -8,7 +7,7 @@ export default function auditSearchRequest({
   phrase,
   dataTypes,
 }: {
-  services: Pick<Services, 'auditService' | 'applicationInfo'>
+  services: AuditDependencies
   page: string
   phrase: string
   dataTypes: readonly string[]

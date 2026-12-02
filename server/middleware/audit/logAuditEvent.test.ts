@@ -1,13 +1,14 @@
-import logAuditEvent from './logAuditEvent'
+import type { Request, Response } from 'express'
+import logAuditEvent, { type AuditDependencies } from './logAuditEvent'
 
 describe('logAuditEvent', () => {
   const publish = jest.fn().mockResolvedValue(undefined)
   const services = {
     auditService: { logAuditEvent: publish },
     applicationInfo: { gitRef: 'abc123' },
-  } as unknown as Parameters<typeof logAuditEvent>[0]
-  const req = { id: 'request-123' }
-  const res = { locals: { user: { username: 'BLOGGSJ', activeCaseLoadId: 'RSI' } } }
+  } as AuditDependencies
+  const req = { id: 'request-123' } as Request
+  const res = { locals: { user: { username: 'BLOGGSJ', activeCaseLoadId: 'RSI' } } } as Response
 
   beforeEach(() => {
     publish.mockClear()
