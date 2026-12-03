@@ -53,7 +53,7 @@
                 "data-qa": "view-waitlists"
             }) }}
         </div>
-        {% if 'ROLE_MIGRATE_ACTIVITIES' in user.roles %}
+        {% if 'ROLE_MIGRATE_ACTIVITIES' in user.roles or 'ROLE_MIGRATE_APPOINTMENTS' in user.roles %}
         <div class="govuk-grid-column-one-third card-group__item">
             {{ card({
                 "href": "/activities/admin",
