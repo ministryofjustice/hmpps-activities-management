@@ -9,7 +9,7 @@ const createToken = () => {
     user_name: 'USER1',
     scope: ['read'],
     auth_source: 'nomis',
-    authorities: ['ROLE_ACTIVITY_HUB'],
+    authorities: ['ROLE_ACTIVITY_HUB', 'ROLE_MIGRATE_ACTIVITIES', 'ROLE_MIGRATE_APPOINTMENTS'],
     jti: '83b50a10-cca6-41db-985f-e87efb303ddb',
     client_id: 'clientid',
   }
