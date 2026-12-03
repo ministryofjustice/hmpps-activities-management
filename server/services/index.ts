@@ -1,3 +1,4 @@
+import { AuditServiceFactory } from '@ministryofjustice/hmpps-audit-client'
 import dataAccess from '../data'
 import UserService from './userService'
 import PrisonService from './prisonService'
@@ -14,6 +15,8 @@ import AlertsService from './alertsService'
 import LocationsService from './locationsService'
 import CourtBookingService from './courtBookingService'
 import ProbationBookingService from './probationBookingService'
+import logger from '../../logger'
+import config from '../config'
 
 export default function services() {
   const {
@@ -36,9 +39,11 @@ export default function services() {
   const alertsFilterService = new AlertsFilterService()
   const prisonService = new PrisonService(prisonApiClient, prisonerSearchApiClient, incentivesApiClient)
   const alertsService = new AlertsService(alertsApiClient)
+  const auditService = AuditServiceFactory.createInstance(config.sqs.audit, logger)
 
   return {
     applicationInfo,
+    auditService,
     userService: new UserService(manageUsersApiClient),
     prisonService,
     activitiesService: new ActivitiesService(activitiesApiClient),

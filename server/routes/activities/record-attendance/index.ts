@@ -1,6 +1,7 @@
 import { RequestHandler, Router } from 'express'
 import SelectPeriodRoutes, { TimePeriod } from './handlers/selectPeriod'
 import validationMiddleware from '../../../middleware/validationMiddleware'
+import auditSearchRequest from '../../../middleware/audit/auditSearchRequest'
 import ActivitiesRoutes from './handlers/activities'
 import { Services } from '../../../services'
 import AttendanceListRoutes, { AttendanceList } from './handlers/attendanceList'
@@ -57,13 +58,8 @@ import SelectAttendedRoutes, { SelectAttendedForm } from './handlers/attend-all/
 import SelectNotRequiredRoutes, { SelectNotRequiredForm } from './handlers/attend-all/selectNotRequired'
 import ApplyFiltersRoutes, { Filters } from './handlers/attend-all/applyFilters'
 
-export default function Index({
-  activitiesService,
-  prisonService,
-  userService,
-  locationsService,
-  tokenStore,
-}: Services): Router {
+export default function Index(services: Services): Router {
+  const { activitiesService, prisonService, userService, locationsService, tokenStore } = services
   const router = Router()
 
   const get = (path: string, handler: RequestHandler, stepRequiresSession = false) =>
@@ -311,7 +307,18 @@ export default function Index({
   get('/:journeyId/attend-all/select-attended', selectAttendedRoutes.GET)
   post('/:journeyId/attend-all/select-attended', selectAttendedRoutes.POST, SelectAttendedForm)
 
-  post('/:journeyId/attend-all/update-filters', applyFiltersRoutes.APPLY, Filters)
+  router.post(
+    '/:journeyId/attend-all/update-filters',
+    setUpJourneyData(tokenStore),
+    validationMiddleware(Filters),
+    auditSearchRequest({
+      services,
+      page: 'RECORD_ATTENDANCE_BY_RESIDENTIAL_LOCATION_SEARCH',
+      phrase: 'search for prisoners when recording activity attendance by residential location',
+      dataTypes: ['prisoner names', 'prisoner numbers', 'cell locations', 'scheduled activities', 'attendance records'],
+    }),
+    applyFiltersRoutes.APPLY,
+  )
 
   get('/:journeyId/attend-all/select-not-required', selectNotRequiredRoutes.GET)
   post('/:journeyId/attend-all/select-not-required', selectNotRequiredRoutes.POST, SelectNotRequiredForm)
