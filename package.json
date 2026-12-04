@@ -91,7 +91,7 @@
   "devDependencies": {
     "@jgoz/esbuild-plugin-typecheck": "^5.0.0",
     "@ministryofjustice/eslint-config-hmpps": "1.0.4",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@tsconfig/node24": "24.0.6",
     "@types/bunyan": "^1.8.11",
     "@types/bunyan-format": "^0.2.9",
@@ -128,7 +128,7 @@
     "lint-staged": "^17.6.3",
     "nock": "^14.0.17",
     "openapi-typescript": "^7.13.0",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "prettier": "3.10.1",
     "prettier-plugin-jinja-template": "2.2.0",
     "sinon": "^22.1.0",
