@@ -230,22 +230,30 @@ const stubUserCaseLoads = () =>
   stubFor({
     request: {
       method: 'GET',
-      urlPattern: '/api/users/me/caseLoads\\?allCaseloads=true',
+      urlPattern: '/users/me/caseloads',
     },
     response: {
       status: 200,
       headers: {
         'Content-Type': 'application/json;charset=UTF-8',
       },
-      jsonBody: [
-        {
-          caseLoadId: 'MDI',
-          currentlyActive: true,
-          description: 'Moorland (HMP)',
-          type: '',
-          caseloadFunction: '',
+      jsonBody: {
+        username: 'john smith',
+        active: true,
+        accountType: 'GENERAL',
+        activeCaseload: {
+          id: 'MDI',
+          name: 'Moorland (HMP)',
+          function: '',
         },
-      ],
+        caseloads: [
+          {
+            id: 'MDI',
+            name: 'Moorland (HMP)',
+            function: '',
+          },
+        ],
+      },
     },
   })
 
