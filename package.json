@@ -47,8 +47,8 @@
   },
   "dependencies": {
     "@microsoft/applicationinsights-web": "3.4.6",
-    "@ministryofjustice/frontend": "^12.0.1",
-    "@ministryofjustice/hmpps-audit-client": "2.2.0",
+    "@ministryofjustice/frontend": "^12.0.2",
+    "@ministryofjustice/hmpps-audit-client": "2.3.0",
     "@ministryofjustice/hmpps-auth-clients": "3.1.0",
     "@ministryofjustice/hmpps-azure-telemetry": "^2.0.0",
     "@ministryofjustice/hmpps-connect-dps-components": "8.1.0",
@@ -77,7 +77,7 @@
     "http-errors": "^2.0.1",
     "isbinaryfile": "^6.0.0",
     "jwt-decode": "^4.0.0",
-    "libphonenumber-js": "1.13.17",
+    "libphonenumber-js": "1.13.18",
     "lodash": "4.18.1",
     "multer": "^2.5.0",
     "nocache": "^4.0.0",
@@ -91,7 +91,7 @@
   "devDependencies": {
     "@jgoz/esbuild-plugin-typecheck": "^5.0.0",
     "@ministryofjustice/eslint-config-hmpps": "1.0.4",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@tsconfig/node24": "24.0.6",
     "@types/bunyan": "^1.8.11",
     "@types/bunyan-format": "^0.2.9",
@@ -112,7 +112,7 @@
     "axe-core": "^4.14.1",
     "better-npm-audit": "^4.2.2",
     "cheerio": "1.2.0",
-    "concurrently": "10.0.7",
+    "concurrently": "10.1.0",
     "esbuild": "0.28.2",
     "esbuild-plugin-clean": "^1.0.1",
     "esbuild-plugin-copy": "^2.1.1",
@@ -128,8 +128,8 @@
     "lint-staged": "^17.6.3",
     "nock": "^14.0.17",
     "openapi-typescript": "^7.13.0",
-    "playwright": "1.65.1",
-    "prettier": "3.10.1",
+    "playwright": "1.65.2",
+    "prettier": "3.10.2",
     "prettier-plugin-jinja-template": "2.2.0",
     "sinon": "^22.1.0",
     "supertest": "^7.3.2",
@@ -139,8 +139,8 @@
   },
   "overrides": {
     "moment": "2.31.0",
-    "@opentelemetry/core": "3.1.1",
-    "serialize-javascript": "~7.1.4",
+    "@opentelemetry/core": "3.1.2",
+    "serialize-javascript": "~7.1.5",
     "js-yaml": "^5.5.0",
     "@redocly/openapi-core": {
       "js-yaml": "5.5.0"
@@ -150,7 +150,7 @@
     "path-to-regexp": "8.4.2",
     "diff": "^9.0.0",
     "@actions/http-client": "^3.0.2",
-    "undici": "^8.14.0",
+    "undici": "^8.14.1",
     "brace-expansion": "^5.1.2",
     "qs": "^6.17.1"
   },
