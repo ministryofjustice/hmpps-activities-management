@@ -159,17 +159,26 @@
     {% endif %}
 {% endmacro %}
 
-{% macro getSpanContent(reason) %}
-    {# We need a span so that VoiceOver can make users aware that there's some conditionally revealed content. The extra fullstop is to make sure Voiceover reads the content as two sentences, but we don't want to show it visually #}
-    {% if reason.code === 'SICK' %}
-        <span class="govuk-visually-hidden">. If sick, select if they should be paid</span>
-    {% elif reason.code === 'REFUSED' %}
-        <span class="govuk-visually-hidden">. If refused, add a case note</span>
-    {% elif reason.code === 'REST' %}
-        <span class="govuk-visually-hidden">. If resting, select if they should be paid</span>
-    {% elif reason.captureOtherText %}
-        <span class="govuk-visually-hidden">. If the absence reason is not listed, add a reason</span>
-    {% endif %}
+{% macro getSpanContent(reason, row) %}
+  {% if reason.code === 'SICK' %}
+    <span class="govuk-visually-hidden">. If sick, select if they should be paid</span>
+
+  {% elif reason.code === 'REFUSED' %}
+    <span class="govuk-visually-hidden">. If refused, add a case note</span>
+
+  {% elif reason.code === 'REST' %}
+    <span class="govuk-visually-hidden">. If resting, select if they should be paid</span>
+
+  {% elif reason.code === 'NOT_REQUIRED' %}
+    <span class="govuk-visually-hidden">
+      . {{ row | formatName(NameFormatStyle.firstLast, false)
+      + (" will be paid and their" if row.isPayable else "'s")
+      + ' attendance will be recorded as an acceptable absence.' }}
+    </span>
+
+  {% elif reason.captureOtherText %}
+    <span class="govuk-visually-hidden">. If the absence reason is not listed, add a reason</span>
+  {% endif %}
 {% endmacro %}
 
 {% block content %}
@@ -198,7 +207,8 @@
                      {% for notAttendedReason in notAttendedReasons %}
                         {% if (notAttendedReason.code != "CLASH") or (row.otherEvents|length and not hasActivityClash) %}
                             {% set conditionalOptionsHtml = nestedReasonData(prisonerIndex, notAttendedReason, row, validationErrors, formResponses) | trim %}
-                            {% set conditionalRevealExplanationText = getSpanContent(notAttendedReason) %}
+                            {% set conditionalRevealExplanationText = getSpanContent(notAttendedReason, row) | safe %}
+
                             {% set notAttendedReasonOptions = (notAttendedReasonOptions.push(
                                  {
                                     value: notAttendedReason.code,
