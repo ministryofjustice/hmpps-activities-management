@@ -162,7 +162,7 @@
     {% endif %}
 {% endmacro %}
 
-{% macro getSpanContent(reason) %}
+{% macro getSpanContent(reason, prisoner) %}
     {# We need a span so that VoiceOver can make users aware that there's some conditionally revealed content. The extra fullstop is to make sure Voiceover reads the content as two sentences, but we don't want to show it visually #}
     {% if reason.code === 'SICK' %}
         <span class="govuk-visually-hidden">. If sick, select if they should be paid</span>
@@ -170,6 +170,12 @@
         <span class="govuk-visually-hidden">. If refused, add a case note</span>
     {% elif reason.code === 'REST' %}
         <span class="govuk-visually-hidden">. If resting, select if they should be paid</span>
+    {% elif reason.code === 'NOT_REQUIRED' %}
+        {% set notRequiredText = prisoner | formatName(NameFormatStyle.firstLast, false)
+        + (" will be paid and their" if prisoner.isPayable else "'s")
+        + ' attendance will be recorded as an acceptable absence.' %}
+
+        <span class="govuk-visually-hidden">. {{ notRequiredText }}</span>
     {% elif reason.captureOtherText %}
         <span class="govuk-visually-hidden">. If the absence reason is not listed, add a reason</span>
     {% endif %}
@@ -198,7 +204,7 @@
                         {% if (notAttendedReason.code != "CLASH") 
                             or(prisoner.otherEvents | length and not hasActivityClash) %}
                             {% set conditionalOptionsHtml = nestedReasonData(prisonerIndex, notAttendedReason, prisoner, validationErrors, formResponses) | trim %}
-                            {% set conditionalRevealExplanationText = getSpanContent(notAttendedReason) %}
+                            {% set conditionalRevealExplanationText = getSpanContent(notAttendedReason, prisoner) %}
                             {% set notAttendedReasonOptions = (notAttendedReasonOptions.push({
                                 value: notAttendedReason.code,
                                 html: notAttendedReason.description + conditionalRevealExplanationText,
