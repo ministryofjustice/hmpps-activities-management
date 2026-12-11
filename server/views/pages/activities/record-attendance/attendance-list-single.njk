@@ -378,12 +378,15 @@
               {
                   text: "Attendance and pay",
                   classes: 'govuk-!-display-none-print',
-                  colspan: 2,
                   attributes: { "aria-sort": "none" }
               },
               {
                   text: "Notes",
                   classes: 'govuk-table__header print-only hmpps-width-20-percent'
+              },
+              {
+                  html: '<span class="govuk-visually-hidden">Actions</span>',
+                  classes: 'govuk-!-display-none-print'
               }
           ],
           rows: rows,
@@ -442,5 +445,7 @@
         >
       </a>
     {% endif %}
+  {% else %}
+    <span class="govuk-visually-hidden">View or edit available once attendance is recorded</span>
   {% endif %}
 {% endmacro %}
