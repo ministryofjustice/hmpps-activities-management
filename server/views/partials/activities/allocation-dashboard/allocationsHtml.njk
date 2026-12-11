@@ -24,22 +24,20 @@
                     <p class="govuk-body govuk-!-margin-bottom-0">None set</p>
                 {% endif %}
             {% endset %}
-            {% set suspensionHtml %}
-                <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/allocations/view/{{ allocation.id }}' class='govuk-link govuk-link--no-visited-state'>
-                    Edit or suspend allocation <span class="govuk-visually-hidden"> to {{ allocation.activitySummary }}</span></a>
-                </p>
+            {% set allocationActionsHtml %}
+                <ul class="govuk-summary-list__actions-list" role="list">
+                    <li class="govuk-summary-list__actions-list-item">
+                        <a href="/activities/allocations/view/{{ allocation.id }}" class="govuk-link govuk-link--no-visited-state">Edit or suspend allocation<span class="govuk-visually-hidden"> to {{ allocation.activitySummary }}</span></a>
+                    </li>
+                    <li class="govuk-summary-list__actions-list-item">
+                        {% if allocation.endDate %}
+                            <a href="{{ removeEndDateHref }}" class="govuk-link govuk-link--no-visited-state">Remove end date<span class="govuk-visually-hidden"> for allocation to {{ allocation.activitySummary }}</span></a>
+                        {% else %}
+                            <a href="{{ deallocationHref }}" class="govuk-link govuk-link--no-visited-state">Remove from activity<span class="govuk-visually-hidden">: {{ allocation.activitySummary }}</span></a>
+                        {% endif %}
+                    </li>
+                </ul>
             {% endset %}
-            {% set removeHtml %}
-                {% if allocation.endDate %}
-                    <p class="govuk-body govuk-!-margin-bottom-0"><a href={{ removeEndDateHref }} class='govuk-link govuk-link--no-visited-state'>
-                        Remove end date <span class="govuk-visually-hidden"> for allocation to {{ allocation.activitySummary }}</span></a>
-                    </p>
-                {% else %}
-                    <p class="govuk-body govuk-!-margin-bottom-0"><a href={{ deallocationHref }} class='govuk-link govuk-link--no-visited-state'>
-                        Remove from activity <span class="govuk-visually-hidden">: {{ allocation.activitySummary }}</span></a>
-                    </p>
-                {% endif %}
-            {% endset %}   
         {% if not allocation.plannedSuspension %}
             {% set activeAllocationRows = (activeAllocationRows.push([
                     {
@@ -61,10 +59,8 @@
                         }
                     },
                     {
-                        html: suspensionHtml
-                    },
-                    {
-                        html: removeHtml
+                        html: allocationActionsHtml,
+                        classes: "govuk-!-text-align-right"
                     }
             ]), activeAllocationRows) %}
         {% endif %}
@@ -166,9 +162,6 @@
                     {
                         text: "Allocation end date",
                         attributes: { "aria-sort": "none" }
-                    },
-                    {
-                        html: '<span class="govuk-visually-hidden">Suspension</span>'
                     },
                     {
                         html: '<span class="govuk-visually-hidden">Allocation actions</span>'
