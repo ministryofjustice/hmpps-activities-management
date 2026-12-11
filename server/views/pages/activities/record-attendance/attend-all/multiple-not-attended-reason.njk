@@ -19,8 +19,11 @@
     {% if reason.code === "SICK" %}
         {{ govukRadios({
             classes: "govuk-radios--inline",
-            hint: {
-                text: "Should they be paid?"
+            fieldset: {
+                legend: {
+                    text: "Should they be paid?",
+                    classes: "grey-text"
+                }
             },
             idPrefix: 'notAttendedData-' + index + "-sickPay",
             name: "notAttendedData[" + index + "][sickPay]",
@@ -99,8 +102,11 @@
     {% elseif reason.code === "REST" %}
         {{ govukRadios({
             classes: "govuk-radios--inline",
-            hint: {
-                text: "Should they be paid?"
+            fieldset: {
+                legend: {
+                    text: "Should they be paid?",
+                    classes: "grey-text"
+                }
             },
             idPrefix: "notAttendedData-" + index + "-restPay",
             name: "notAttendedData["  + index + "][restPay]",
@@ -139,8 +145,14 @@
         }) }}
         {{ govukRadios({
             classes: "govuk-radios--inline",
+            fieldset: {
+                legend: {
+                    text: "Was the absence acceptable?",
+                    classes: "grey-text"
+                }
+            },
             hint: {
-                text: "Was the absence acceptable? If it was, they will be paid."
+                text: "If it was, they will be paid."
             },
             idPrefix: "notAttendedData-"  + index + "-otherAbsencePay",
             name: "notAttendedData["  + index + "][otherAbsencePay]",
