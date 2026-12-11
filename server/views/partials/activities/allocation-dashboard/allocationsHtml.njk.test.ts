@@ -49,12 +49,34 @@ describe('Views - Prisoner allocation dashboard - allocations', () => {
     )
 
     expect($('thead th')).toHaveLength(4)
+    expect($('thead th:last-child > .govuk-visually-hidden').text()).toBe('Actions')
     expect($('tbody td')).toHaveLength(4)
 
     const actions = $(
       'tbody td:last-child > ul.govuk-summary-list__actions-list > li.govuk-summary-list__actions-list-item > a',
     )
     expect(actions.map((_, link) => $(link).attr('href')).get()).toEqual(['/activities/allocations/view/1', removeHref])
+  })
+
+  it('should label the suspended allocations link column with visually hidden Action text', () => {
+    const $ = cheerio.load(
+      compiledTemplate.render({
+        ...baseContext,
+        approvedApplications: [],
+        pendingApplications: [],
+        allocationsData: [
+          {
+            id: 1,
+            activityId: 2,
+            activitySummary: 'Barbering',
+            startDate: '2026-06-01',
+            plannedSuspension: { plannedStartDate: '2026-06-15', plannedEndDate: null, paid: false },
+          },
+        ],
+      }),
+    )
+
+    expect($('[data-qa="suspended-allocations"] thead th:last-child > .govuk-visually-hidden').text()).toBe('Action')
   })
 
   it.each([

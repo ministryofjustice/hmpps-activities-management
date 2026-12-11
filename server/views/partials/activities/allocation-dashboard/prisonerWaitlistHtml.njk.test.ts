@@ -33,6 +33,7 @@ describe('Views - Prisoner allocation dashboard - waitlists and applications', (
       )
 
       expect($('thead th')).toHaveLength(4)
+      expect($('thead th:last-child > .govuk-visually-hidden').text()).toBe('Actions')
       expect($('tbody td')).toHaveLength(4)
 
       const actions = $(
