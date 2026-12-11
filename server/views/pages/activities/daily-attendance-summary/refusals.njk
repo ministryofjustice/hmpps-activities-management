@@ -2,6 +2,7 @@
 {% from "govuk/components/tabs/macro.njk" import govukTabs %}
 {% from "moj/components/filter/macro.njk" import mojFilter %}
 {% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "partials/sortableTableCaption.njk" import sortableTableCaption %}
 {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 {% from "partials/showProfileLink.njk" import showProfileLink %}
 {% from "partials/searchInput.njk" import searchInput %}
@@ -152,7 +153,7 @@
     {% endif %}
   {% endfor %}
 
-  <h2 class="govuk-heading-m">{{ refusedRows | length }} refusal{% if refusedRows | length != 1 %}s{% endif %}</h2>
+  {% set refusalCount = refusedRows | length %}
 
   {{
     govukTable({
@@ -161,7 +162,7 @@
             id: 'attendee-list-table'
         },
         classes: "alternating-row-shading fixed-layout-table",
-        captionClasses: "govuk-visually-hidden",
+        caption: sortableTableCaption(refusalCount + (" refusal" if refusalCount == 1 else " refusals"), "govuk-heading-m"),
         head: [
             {
                 text: "Attendee",

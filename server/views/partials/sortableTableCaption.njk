@@ -1,0 +1,10 @@
+{% from "govuk/macros/attributes.njk" import govukAttributes %}
+
+{% macro sortableTableCaption(text, headingClasses, headingAttributes) -%}
+    {%- if headingClasses -%}
+        <h2 class="{{ headingClasses }}"{{ govukAttributes(headingAttributes) }}>{{ text }}</h2>
+    {%- else -%}
+        {{ text }}
+    {%- endif -%}
+    <span class="govuk-visually-hidden"> (column headers with buttons are sortable).</span>
+{%- endmacro %}

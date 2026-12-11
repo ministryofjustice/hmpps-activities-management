@@ -251,6 +251,9 @@ describe('Views - Appointments Management - Schedule', () => {
     })
 
     it('should display scheduled events', () => {
+      const caption = $('[data-qa="prison-number-A1234BC-schedule"] > caption.govuk-visually-hidden')
+      expect(caption.text()).toBe('Test Prisoner’s events\u2008(column headers with buttons are sortable).')
+
       const displayedEvents = getDisplayedEventsForPrisoner(viewContext.prisonerSchedules[0].prisoner)
 
       expect(displayedEvents).toEqual([
