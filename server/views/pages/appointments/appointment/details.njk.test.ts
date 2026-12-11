@@ -203,6 +203,9 @@ describe('Views - Appointments Management - Appointment Details', () => {
     $ = cheerio.load(compiledTemplate.render(viewContext))
 
     expect($('[data-qa=prisoner-list-title]').text().trim()).toContain('2 attendees')
+    expect($('[data-qa="prisoner-list"] > caption.govuk-visually-hidden').text()).toBe(
+      'Attendees\u2008(column headers with buttons are sortable).',
+    )
   })
 
   it('should display uncancel link when the appointment is cancelled', () => {

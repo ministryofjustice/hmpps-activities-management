@@ -57,4 +57,29 @@ describe('Views - Daily attendance summary - Attendances', () => {
     expect($('input[name="categoryFilters"][value="SAA_ROTL"]')).toHaveLength(1)
     expect($('label').text()).toContain('Outside activity')
   })
+
+  it.each([
+    ['Attended', '0 attended'],
+    ['NotAttended', '0 not attended yet'],
+    ['Absences', '0 absences'],
+  ])('should caption the %s table with its count and sorting instructions', (status, heading) => {
+    const $ = cheerio.load(
+      compiledTemplate.render({
+        status,
+        activityDate: new Date('2026-08-17'),
+        now: new Date('2026-08-17T12:00:00'),
+        attendees: [],
+        attendanceSummaryJourney: { payFilters: [] },
+      }),
+    )
+
+    const captions = $('[data-qa="attendance-table"] > caption')
+    expect(captions).toHaveLength(4)
+    captions.each((_, caption) => {
+      expect($(caption).children('h2').text()).toBe(heading)
+      expect($(caption).children('span.govuk-visually-hidden').text().trim()).toBe(
+        '(column headers with buttons are sortable).',
+      )
+    })
+  })
 })

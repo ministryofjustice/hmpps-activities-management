@@ -5,6 +5,7 @@
 {% from "govuk/components/select/macro.njk" import govukSelect %}
 {% from "govuk/components/input/macro.njk" import govukInput %}
 {% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "partials/sortableTableCaption.njk" import sortableTableCaption %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "moj/components/filter/macro.njk" import mojFilter %}
 {% from 'moj/components/date-picker/macro.njk' import mojDatePicker %}
@@ -188,9 +189,9 @@
         <div class="moj-action-bar__filter moj-action-bar__filter--no-actions"></div>
       </div>
       <div>
-        <h2 class="govuk-heading-l" data-qa="subTitle">{{ subTitle }}</h2>
         {% if rows.length %}
                 {{ govukTable({
+                caption: sortableTableCaption(subTitle, "govuk-heading-l", { "data-qa": "subTitle" }),
                 attributes: {
                     'data-module': 'moj-sortable-table',
                     'data-qa': 'appointment-attendance-data'
@@ -212,6 +213,8 @@
                 rows: rows,
                 classes: 'sticky-header'
             }) }}
+        {% else %}
+            <h2 class="govuk-heading-l" data-qa="subTitle">{{ subTitle }}</h2>
         {% endif %}
       </div>
     </div>

@@ -29,6 +29,37 @@ describe('Views - Attendance list', () => {
     expect($('input[name="selectedAttendances"]')).toHaveLength(2)
   })
 
+  it.each(['single', 'multiple'])('should label the actions column on the %s activity attendance list', view => {
+    const context = structuredClone(attendanceListContext)
+    const [recorded, unrecorded] = context.attendance
+    unrecorded.attendance.attendanceHistory = []
+
+    const $ = cheerio.load(
+      njkEnv.render(`pages/activities/record-attendance/attendance-list-${view}.njk`, {
+        ...context,
+        attendance: [recorded, unrecorded],
+        attendanceRows: [recorded, unrecorded].map(row => ({ ...row, instance: context.instance })),
+        recordAttendanceJourney: { activityDate: today },
+        selectedSessions: ['AM'],
+        numActivities: 1,
+      }),
+    )
+
+    const headers = $('#attendanceList thead th')
+    expect(headers.filter('[colspan]')).toHaveLength(0)
+    expect(headers.last().children('.govuk-visually-hidden').text()).toBe('Actions')
+
+    const rows = $('#attendanceList tbody tr')
+    expect(rows).toHaveLength(2)
+    rows.each((_, row) => {
+      expect($(row).children('td')).toHaveLength(headers.length)
+    })
+    expect(rows.find('td:last-child > a[href$="attendance-details/11"]')).toHaveLength(1)
+    expect(rows.find('td:last-child > span.govuk-visually-hidden').text()).toBe(
+      'View or edit available once attendance is recorded',
+    )
+  })
+
   it('should not be able to mark attendance not WAITING', () => {
     const $ = cheerio.load(compiledTemplate.render(attendanceListContext))
     expect($('input[name="selectedAttendances"][value="2-G9584VP"]')).toHaveLength(0)

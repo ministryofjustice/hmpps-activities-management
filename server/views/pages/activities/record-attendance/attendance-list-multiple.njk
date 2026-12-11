@@ -215,8 +215,10 @@
               },
               {
                   text: "Attendance and pay",
-                  colspan: 2,
                   attributes: { "aria-sort": "none" }
+              },
+              {
+                  html: '<span class="govuk-visually-hidden">Actions</span>'
               }
           ],
           rows: rows,
@@ -259,5 +261,7 @@
         {{ attendee.prisoner.lastName | toTitleCase }}</span
       >
     </a>
+  {% else %}
+    <span class="govuk-visually-hidden">View or edit available once attendance is recorded</span>
   {% endif %}
 {% endmacro %}
