@@ -56,8 +56,10 @@
         {% set linkText = "View" if isOlderThanSevenDays else "View or edit" %}
         <a href="attendees/{{ attendee.appointment.id }}/{{ attendee.prisoner.prisonerNumber }}" class="govuk-link govuk-link--no-visited-state" data-qa="view-or-edit-{{ attendee.appointment.id }}-{{ attendee.prisoner.prisonerNumber }}">
             {{ linkText }}
-            <span class="govuk-visually-hidden">attendance for {{ attendeeRows[0].prisoner.firstName | toTitleCase }} {{ attendeeRows[0].prisoner.lastName | toTitleCase }}</span>
+            <span class="govuk-visually-hidden">attendance for {{ attendee.prisoner.firstName | toTitleCase }} {{ attendee.prisoner.lastName | toTitleCase }}</span>
         </a>
+    {% else %}
+        <span class="govuk-visually-hidden">{{ "Attendance not recorded" if isOlderThanSevenDays else "View or edit available once attendance is recorded" }}</span>
     {% endif %}
 {% endmacro %}
 
@@ -221,8 +223,10 @@
             },
             {
                 text: "Attendance",
-                colspan: 2,
                 attributes: { "aria-sort": "none" }
+            },
+            {
+                html: '<span class="govuk-visually-hidden">Actions</span>'
             }
         ) %}
 

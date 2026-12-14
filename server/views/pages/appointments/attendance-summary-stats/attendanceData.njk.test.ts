@@ -52,6 +52,11 @@ describe('Views - Appointment attendance data', () => {
 
     expect($('[data-qa="title"]').text().trim()).toEqual('All attended')
     expect($('[data-qa="subTitle"]').text().trim()).toEqual('1 attended')
+    const caption = $('[data-qa="appointment-attendance-data"] > caption')
+    expect(caption.children('h2[data-qa="subTitle"]').text()).toBe('1 attended')
+    expect(caption.children('span.govuk-visually-hidden').text().trim()).toBe(
+      '(column headers with buttons are sortable).',
+    )
     expect($('input[name="searchTerm"]').attr('value')).toEqual('A1234BC')
     expect($('select[name="appointmentName"] option:selected').attr('value')).toEqual('CHAP')
     expect($('input[name="customAppointmentName"]').attr('value')).toEqual('worship')

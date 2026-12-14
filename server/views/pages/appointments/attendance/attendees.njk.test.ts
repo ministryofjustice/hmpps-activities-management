@@ -91,6 +91,31 @@ describe('Views - Appointments - Attendance - Attendees', () => {
     compiledTemplate = compile(view.toString(), njkEnv)
   })
 
+  it.each([1, 2])('should label the actions column when recording attendance for %i appointments', count => {
+    const context = viewContext()
+    context.appointments = [gym, chaplaincy].slice(0, count)
+    const recorded = attendee(context.appointments.at(-1), true, 'B2345CD')
+    recorded.prisoner.lastName = 'SECOND'
+    context.attendeeRows = [attendee(gym, null), recorded]
+
+    const $ = cheerio.load(compiledTemplate.render(context))
+
+    const headers = $('#attendanceIds thead th')
+    expect(headers.filter('[colspan]')).toHaveLength(0)
+    expect(headers.last().children('.govuk-visually-hidden').text()).toBe('Actions')
+
+    const rows = $('#attendanceIds tbody tr')
+    expect(rows).toHaveLength(2)
+    rows.each((_, row) => {
+      expect($(row).children('td')).toHaveLength(headers.length)
+    })
+    expect(rows.find('td:last-child > span.govuk-visually-hidden').text()).toBe(
+      'View or edit available once attendance is recorded',
+    )
+    const link = rows.find(`td:last-child > a[href="attendees/${recorded.appointment.id}/B2345CD"]`)
+    expect(link.children('.govuk-visually-hidden').text()).toBe('attendance for Test Second')
+  })
+
   it('should display appointment details when recording attendance for a single appointment', () => {
     const context = viewContext()
     context.attendanceSummary = {
