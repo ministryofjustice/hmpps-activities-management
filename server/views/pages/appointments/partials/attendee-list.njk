@@ -1,4 +1,5 @@
 {% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "partials/sortableTableCaption.njk" import sortableTableCaption %}
 {% from "partials/showProfileLink.njk" import showProfileLink %}
 {% from "partials/statusBasedCellLocation.njk" import statusBasedCellLocation %}
 
@@ -73,6 +74,8 @@
         </div>
         <div class="govuk-summary-card__content">
             {{ govukTable({
+                caption: sortableTableCaption("Attendees"),
+                captionClasses: "govuk-visually-hidden",
                 head: [
                     {
                         text: "Attended",

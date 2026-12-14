@@ -65,6 +65,9 @@ describe('Views - Appointments Management - Review Prisoners', () => {
     )
 
     expect($('h2').text()).toContain('Some prison numbers in your CSV file could not be used')
+    expect($('[data-qa="prisoners-list-table"] > caption.govuk-visually-hidden').text()).toBe(
+      'Attendees\u2008(column headers with buttons are sortable).',
+    )
     expect($('.govuk-list--bullet').text()).toContain('NOTFOUND1')
     expect($('.govuk-list--bullet').text()).toContain('NOTFOUND2')
   })

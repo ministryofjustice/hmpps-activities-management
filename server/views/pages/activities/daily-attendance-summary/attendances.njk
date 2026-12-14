@@ -2,6 +2,7 @@
 {% from "govuk/components/tabs/macro.njk" import govukTabs %}
 {% from "moj/components/filter/macro.njk" import mojFilter %}
 {% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "partials/sortableTableCaption.njk" import sortableTableCaption %}
 {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
@@ -356,19 +357,14 @@
     {% endif %}
   {% endfor %}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-three-quarters">
-      {% if status == 'Attended' %}
-        <h2 class="govuk-heading-m">{{ attendanceRows | length }} attended</h2>
-        {% elseif status == 'NotAttended' %}
-        <h2 class="govuk-heading-m">{{ attendanceRows | length }} not attended yet</h2>
-        {% elseif status == 'Absences' %}
-        <h2 class="govuk-heading-m">
-          {{ attendanceRows | length }} absence{% if attendanceRows | length != 1 %}s{% endif %}
-        </h2>
-      {% endif %}
-    </div>
-  </div>
+  {% set attendanceCount = attendanceRows | length %}
+  {% if status == 'Attended' %}
+    {% set attendanceHeading = attendanceCount + " attended" %}
+  {% elseif status == 'NotAttended' %}
+    {% set attendanceHeading = attendanceCount + " not attended yet" %}
+  {% else %}
+    {% set attendanceHeading = attendanceCount + (" absence" if attendanceCount == 1 else " absences") %}
+  {% endif %}
 
   {{
     govukTable({
@@ -378,7 +374,7 @@
             'data-qa': 'attendance-table'
         },
         classes: "alternating-row-shading fixed-layout-table sticky-header",
-        captionClasses: "govuk-visually-hidden",
+        caption: sortableTableCaption(attendanceHeading, "govuk-heading-m"),
         head: [
             {
                 text: "Attendee",

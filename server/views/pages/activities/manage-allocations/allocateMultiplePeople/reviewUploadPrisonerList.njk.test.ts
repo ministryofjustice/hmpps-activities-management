@@ -79,6 +79,9 @@ describe('Views - Review uploaded prisoner list', () => {
     expect($('.govuk-caption-l').text().trim()).toBe('Entry level English 1')
 
     expect($('[data-qa="inmate-list"] tbody tr')).toHaveLength(1)
+    expect($('[data-qa="inmate-list"] > caption.govuk-visually-hidden').text()).toBe(
+      'People you’re allocating\u2008(column headers with buttons are sortable).',
+    )
 
     const inmateRow = $('[data-qa="inmate-list"] tbody tr').text().replace(/\s+/g, ' ').trim()
 

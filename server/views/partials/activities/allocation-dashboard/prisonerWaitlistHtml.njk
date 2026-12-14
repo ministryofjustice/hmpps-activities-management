@@ -2,6 +2,24 @@
 {% set prisonerName = prisoner | firstNameLastName | toTitleCase %}
 {% set returnLink = session.req.originalUrl + "#prisoner-waitlist-tab" %}
 
+{% macro applicationActions(application, canAllocate = false) %}
+    <ul class="govuk-summary-list__actions-list" role="list">
+        <li class="govuk-summary-list__actions-list-item">
+            <a href="/activities/allocation-dashboard/{{ application.activityId }}#waitlist-tab" class="govuk-link govuk-link--no-visited-state" target="_blank">View waitlist<span class="govuk-visually-hidden"> for {{ application.activity.activityName }}</span></a>
+        </li>
+        <li class="govuk-summary-list__actions-list-item">
+            <a href="/activities/waitlist/view-and-edit/{{ application.id }}/view?journeyEntry={{ returnLink }}" class="govuk-link govuk-link--no-visited-state">View or edit application<span class="govuk-visually-hidden"> for {{ prisonerName }} to be allocated to {{ application.activity.activityName }}</span></a>
+        </li>
+        {% if canAllocate %}
+            <li class="govuk-summary-list__actions-list-item">
+                <a href="/activities/allocations/create/prisoner/{{ session.req.params.prisonerNumber }}?scheduleId={{ application.scheduleId }}" class="govuk-link govuk-link--no-visited-state">Allocate<span class="govuk-visually-hidden"> {{ prisonerName }} to {{ application.activity.activityName }}</span></a>
+            </li>
+        {% endif %}
+    </ul>
+{% endmacro %}
+
+{% set applicationActionsHeading = '<span class="govuk-visually-hidden">Actions</span>' %}
+
 {% set approvedApplicationRows = [] %}
     {% for application in approvedApplications %}
             {% set activityNameHtml%}
@@ -16,27 +34,6 @@
             {% endset %}
             {% set requesterHtml%}
                  <p class="govuk-body govuk-!-margin-bottom-0">{{ application.requestedBy | waitlistRequesterConverter(prisonerName) }}</p>
-            {% endset %}
-            {% set viewWaitlistHtml %}
-                 <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/allocation-dashboard/{{ application.activityId }}#waitlist-tab' class='govuk-link govuk-link--no-visited-state' target='_blank'>View waitlist
-                    <span class="govuk-visually-hidden">
-                        for {{ application.activity.activityName }}
-                    </span></a>
-                 </p>
-            {% endset %}
-            {% set viewEditHtml %}
-                 <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/waitlist/view-and-edit/{{application.id}}/view?journeyEntry={{returnLink}}' class='govuk-link govuk-link--no-visited-state'>View or edit application
-                    <span class="govuk-visually-hidden">
-                        for {{ prisonerName }} to be allocated to {{ application.activity.activityName }}
-                    </span></a>
-                 </p>
-            {% endset %}
-            {% set allocateHtml %}
-                 <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/allocations/create/prisoner/{{ session.req.params.prisonerNumber }}?scheduleId={{ application.scheduleId }}' class='govuk-link govuk-link--no-visited-state'>Allocate
-                    <span class="govuk-visually-hidden">
-                        {{ prisonerName }} to {{ application.activity.activityName }}
-                    </span></a>
-                 </p>
             {% endset %}
             {% set approvedApplicationRows = (approvedApplicationRows.push([
                     {
@@ -59,13 +56,8 @@
                         }
                     },
                     {
-                        html: viewWaitlistHtml
-                    },
-                    {
-                        html: viewEditHtml
-                    },
-                    {
-                        html: allocateHtml
+                        html: applicationActions(application, true),
+                        classes: "govuk-!-text-align-right"
                     }
             ]), approvedApplicationRows) %}
     {% endfor %}
@@ -84,20 +76,6 @@
             {% endset %}
             {% set requesterHtml%}
                 <p class="govuk-body govuk-!-margin-bottom-0">{{ application.requestedBy | waitlistRequesterConverter(prisonerName) }}</p>
-            {% endset %}
-            {% set viewWaitlistHtml %}
-                <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/allocation-dashboard/{{ application.activityId }}#waitlist-tab' class='govuk-link govuk-link--no-visited-state' target='_blank'>View waitlist
-                    <span class="govuk-visually-hidden">
-                        for {{ application.activity.activityName }}
-                    </span></a>
-                </p>
-            {% endset %}
-            {% set viewEditHtml %}
-                <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/waitlist/view-and-edit/{{application.id}}/view?journeyEntry={{returnLink}}' class='govuk-link govuk-link--no-visited-state'>View or edit application
-                    <span class="govuk-visually-hidden">
-                        for {{ prisonerName }} to be allocated to {{ application.activity.activityName }}
-                    </span></a>
-                </p>
             {% endset %}
             {% set pendingApplicationRows = (pendingApplicationRows.push([
                     {
@@ -119,13 +97,8 @@
                         }
                     },
                     {
-                        html: viewWaitlistHtml
-                    },
-                    {
-                        html: viewEditHtml
-                    },
-                    {
-                        html: allocateHtml
+                        html: applicationActions(application),
+                        classes: "govuk-!-text-align-right"
                     }
             ]), pendingApplicationRows) %}
     {% endfor %}
@@ -144,20 +117,6 @@
             {% endset %}
             {% set requesterHtml%}
                 <p class="govuk-body govuk-!-margin-bottom-0">{{ application.requestedBy | waitlistRequesterConverter(prisonerName) }}</p>
-            {% endset %}
-            {% set viewWaitlistHtml %}
-                <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/allocation-dashboard/{{ application.activityId }}#waitlist-tab' class='govuk-link govuk-link--no-visited-state' target='_blank'>View waitlist
-                    <span class="govuk-visually-hidden">
-                        for {{ application.activity.activityName }}
-                    </span></a>
-                </p>
-            {% endset %}
-            {% set viewEditHtml %}
-                <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/waitlist/view-and-edit/{{application.id}}/view?journeyEntry={{returnLink}}' class='govuk-link govuk-link--no-visited-state'>View or edit application
-                    <span class="govuk-visually-hidden">
-                        for {{ prisonerName }} to be allocated to {{ application.activity.activityName }}
-                    </span></a>
-                </p>
             {% endset %}
             {% set rejectedApplicationRows = (rejectedApplicationRows.push([
                     {
@@ -179,10 +138,8 @@
                         }
                     },
                     {
-                        html: viewWaitlistHtml
-                    },
-                    {
-                        html: viewEditHtml
+                        html: applicationActions(application),
+                        classes: "govuk-!-text-align-right"
                     }
             ]), rejectedApplicationRows) %}
     {% endfor %}
@@ -202,21 +159,6 @@
             {% set requesterHtml%}
                 <p class="govuk-body govuk-!-margin-bottom-0">{{ application.requestedBy | waitlistRequesterConverter(prisonerName) }}</p>
             {% endset %}
-            {% set viewWaitlistHtml %}
-                <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/allocation-dashboard/{{ application.activityId }}#waitlist-tab' class='govuk-link govuk-link--no-visited-state' target='_blank'>View waitlist
-                    <span class="govuk-visually-hidden">
-                        for {{ application.activity.activityName }}
-                    </span></a>
-                </p>
-            {% endset %}
-            {% set viewEditHtml %}
-                <p class="govuk-body govuk-!-margin-bottom-0"><a href='/activities/waitlist/view-and-edit/{{application.id}}/view?journeyEntry={{returnLink}}' class='govuk-link govuk-link--no-visited-state'>View or edit application
-                    <span class="govuk-visually-hidden">
-                        for {{ prisonerName }} to be allocated to {{ application.activity.activityName }}
-                    </span></a>
-                </p>
-            {% endset %}
-
             {% set withdrawnApplicationRows = (withdrawnApplicationRows.push([
                     {
                         html: activityNameHtml,
@@ -237,10 +179,8 @@
                         }
                     },
                     {
-                        html: viewWaitlistHtml
-                    },
-                    {
-                        html: viewEditHtml
+                        html: applicationActions(application),
+                        classes: "govuk-!-text-align-right"
                     }
             ]), withdrawnApplicationRows) %}
     {% endfor %}
@@ -299,13 +239,7 @@
                         classes: "govuk-table__header govuk-!-width-one-quarter"
                     },
                     {
-                        text: ''
-                    },
-                    {
-                        text: ''
-                    },
-                    {
-                        text: ''
+                        html: applicationActionsHeading
                     }
                 ],
                 rows: approvedApplicationRows
@@ -347,12 +281,7 @@
                         classes: "govuk-table__header govuk-!-width-one-quarter"
                     },
                     {
-                        text: '',
-                        classes: "govuk-table__header"
-                    },
-                    {
-                        text: '',
-                        classes: "govuk-table__header"
+                        html: applicationActionsHeading
                     }
                 ],
                 rows: pendingApplicationRows
@@ -395,12 +324,7 @@
                         classes: "govuk-table__header govuk-!-width-one-quarter"
                     },
                     {
-                        text: '',
-                        classes: "govuk-table__header"
-                    },
-                    {
-                        text: '',
-                        classes: "govuk-table__header"
+                        html: applicationActionsHeading
                     }
                 ],
                 rows: rejectedApplicationRows
@@ -442,12 +366,7 @@
                         classes: "govuk-table__header govuk-!-width-one-quarter"
                     },
                     {
-                        text: '',
-                        classes: "govuk-table__header"
-                    },
-                    {
-                        text: '',
-                        classes: "govuk-table__header"
+                        html: applicationActionsHeading
                     }
                 ],
                 rows: withdrawnApplicationRows
