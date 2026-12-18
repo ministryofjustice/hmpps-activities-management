@@ -77,6 +77,8 @@
       @include govuk-font($size: 19);
       color: white;
       margin-left: 10px;
+      background-color: transparent;
+      border: none;
 
       &:visited,
       &:hover {

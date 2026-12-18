@@ -48,4 +48,34 @@ describe('StickySelect', () => {
 
     expect(actionButton.setAttribute).toHaveBeenCalledWith('disabled', 'disabled')
   })
+
+  it('should focus the first selectable item after clearing selections', () => {
+    global.document = {
+      createEvent: jest.fn().mockReturnValue({
+        initEvent: jest.fn(),
+      }),
+    }
+
+    const firstSelectable = {
+      checked: true,
+      focus: jest.fn(),
+      dispatchEvent: jest.fn(),
+    }
+
+    const stickySelect = Object.create(StickySelect.prototype)
+
+    stickySelect.checkboxes = [firstSelectable]
+    stickySelect.radios = []
+    stickySelect.toggleAllButton = null
+    stickySelect.container = {
+      querySelector: jest.fn().mockReturnValue(firstSelectable),
+    }
+
+    stickySelect.clearAll()
+
+    expect(stickySelect.container.querySelector).toHaveBeenCalledWith(
+      'tbody .govuk-checkboxes__input, tbody .govuk-radios__input',
+    )
+    expect(firstSelectable.focus).toHaveBeenCalled()
+  })
 })

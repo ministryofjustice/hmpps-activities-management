@@ -131,7 +131,9 @@ StickySelect.prototype.handleDisabledButtons = function (checkCount) {
   )
 }
 
-StickySelect.prototype.clearAll = function () {
+StickySelect.prototype.clearAll = function (event) {
+  event?.preventDefault()
+
   nodeListForEach(
     this.checkboxes,
     function (el) {
@@ -162,6 +164,10 @@ StickySelect.prototype.clearAll = function () {
     event.initEvent('click', false, true)
     this.toggleAllButton.dispatchEvent(event)
   }
+
+  const firstSelectable = this.container.querySelector('tbody .govuk-checkboxes__input, tbody .govuk-radios__input')
+
+  firstSelectable?.focus()
 }
 
 export default StickySelect
