@@ -34,7 +34,7 @@ describe('Views - Allocation dashboard', () => {
     const $ = cheerio.load(compiledTemplate.render(viewContext))
 
     expect(
-      $('#candidates-filter > .govuk-form-group > #incentiveLevelFilter > option')
+      $('#candidates-filter > .govuk-form-group > #candidates-incentiveLevelFilter > option')
         .map((i, e) => $(e).text())
         .get(),
     ).toEqual([
