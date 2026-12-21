@@ -24,7 +24,7 @@ test('a user can deallocate from another activity immediately after making an al
 
   const otherPeopleTab = page.getByRole('tabpanel', { name: 'Other people' })
 
-  await otherPeopleTab.locator('#riskLevelFilter').selectOption('Any Workplace Risk Assessment')
+  await otherPeopleTab.locator('#candidates-riskLevelFilter').selectOption('Any Workplace Risk Assessment')
 
   await clickButton(otherPeopleTab, 'Apply filters')
   await verifyPage(page, true)
