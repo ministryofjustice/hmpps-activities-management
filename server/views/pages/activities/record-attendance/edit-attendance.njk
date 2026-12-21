@@ -5,6 +5,8 @@
 
 {% set pageTitle = "Change attendance details - Activities - DPS" %}
 {% set pageId = 'edit-attendance-page' %}
+{% set pageHeading = "Change attendance details for " ~ attendee.name | toTitleCase %}
+
 {% set jsBackLink = true %}
 
 {% block content %}
@@ -13,18 +15,23 @@
             <form method="POST">
                 <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
                 <span class="govuk-caption-l">Record activity attendance</span>
-                <h1 class="govuk-heading-l">Change attendance details for {{ attendee.name | toTitleCase }}</h1>
+                <h1 class="govuk-heading-l">{{ pageHeading }}</h1>
+
                 <div class="govuk-inset-text">
-                    <a href="/activities/attendance/activities/{{ instance.id }}/attendance-list" class="govuk-link govuk-link--no-visited-state">{{ instance.activitySchedule.activity.summary }}</a> {{ instance.startTime }} - {{ instance.endTime }} on {{ instance.date | toDate | formatDate('d MMMM yyyy') }}
-               </div>
+                  <a href="/activities/attendance/activities/{{ instance.id }}/attendance-list" class="govuk-link govuk-link--no-visited-state">{{ instance.activitySchedule.activity.summary }}</a> {{ instance.startTime }} - {{ instance.endTime }} on {{ instance.date | toDate | formatDate('d MMMM yyyy') }}
+                </div>
+
+                {% set attendanceQuestion %}
+                  <h2 class="govuk-fieldset__heading">Did {{ attendee.name | toTitleCase }} attend {{ instance.activitySchedule.activity.summary }} {{ instance.date | toDate | formatDate('d MMMM yyyy') }} ({{ instance.timeSlot }})?</h2>
+                {% endset %}
+
                 {{ govukRadios({
                   name: "attendanceOption",
                   errorMessage: validationErrors | findError('attendanceOption'),
                   fieldset: {
                       legend: {
-                          text: "Did " ~ attendee.name | toTitleCase ~ " attend " ~ instance.activitySchedule.activity.summary ~ " " ~ instance.date | toDate | formatDate('d MMMM yyyy') ~ " (" ~ instance.timeSlot ~ ")?",
-                          classes: "govuk-fieldset__legend--m",
-                          isPageHeading: true
+                          html: attendanceQuestion,
+                          classes: "govuk-fieldset__legend--m"
                       }
                   },
                   items: [
