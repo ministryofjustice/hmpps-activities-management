@@ -8,25 +8,31 @@
 
 {% set pageTitle = "Suspension end date - Activities - DPS" %}
 {% set pageId = 'suspend-until-page' %}
+
+{% if suspendJourney.allocations | length == 1 %}
+    {% set pageHeading = "When should " ~ suspendJourney.inmate.prisonerName ~ "'s suspension from " ~ suspendJourney.allocations[0].activityName ~ " end?" %}
+{% else %}
+    {% set pageHeading = "When should " ~ suspendJourney.inmate.prisonerName ~ "'s suspension from " ~ (suspendJourney.allocations | length) ~ " activities end?" %}
+{% endif %}
+
 {% set jsBackLink = true %}
 
 {% block content %}
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
             <span class="govuk-caption-xl">Manage suspensions</span>
-            <h1 class='govuk-heading-l'>
-                {% if suspendJourney.allocations | length == 1 %}
-                    When should {{ suspendJourney.inmate.prisonerName }}'s suspension from {{ suspendJourney.allocations[0].activityName }} end?
-                {% else %}
-                    When should {{ suspendJourney.inmate.prisonerName }}'s suspension from {{ suspendJourney.allocations | length }} activities end?
-                {% endif %}
-            </h1>
-
             <form method="POST">
                 <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
                 {{ govukRadios({
                     name: "datePresetOption",
                     errorMessage: validationErrors | findError('datePresetOption'),
+                    fieldset: {
+                        legend: {
+                            text: pageHeading,
+                            classes: "govuk-fieldset__legend--l",
+                            isPageHeading: true
+                        }
+                    },
                     items: [
                         {
                             value: "immediately",

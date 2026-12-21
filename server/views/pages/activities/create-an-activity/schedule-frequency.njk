@@ -14,8 +14,6 @@
             <form method="POST">
                 <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
                 {{ activityJourneyCaption(createJourney) }}
-                <h1 class="govuk-heading-l">How often do you want the schedule to repeat?</h1>
-
                 {{ govukRadios({
                     id: "scheduleFrequency",
                     name: "scheduleFrequency",
@@ -38,6 +36,13 @@
                             checked: createJourney.scheduleWeeks == "2"
                         }
                     ],
+                    fieldset: {
+                        legend: {
+                            text: "How often do you want the schedule to repeat?",
+                            classes: "govuk-fieldset__legend--l",
+                            isPageHeading: true
+                        }
+                    },
                     errorMessage: validationErrors | findError('scheduleFrequency')
                 }) }}
 

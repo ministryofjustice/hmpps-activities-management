@@ -14,7 +14,6 @@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
             {{ appointmentTypeCaption(appointmentJourney) }}
-            <h1 class="govuk-heading-l">How often will the appointment repeat?</h1>
             <form method="POST">
                 <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
 
@@ -52,7 +51,14 @@
                                 },
                                 checked: frequency == AppointmentFrequency.MONTHLY
                             }
-                        ]
+                        ],
+                        fieldset: {
+                            legend: {
+                                text: "How often will the appointment repeat?",
+                                classes: "govuk-fieldset__legend--l",
+                                isPageHeading: true
+                            }
+                        }
                     }) }}
 
                     {{ govukInput({
