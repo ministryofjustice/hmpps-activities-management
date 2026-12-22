@@ -73,6 +73,10 @@ test('a user can record attendance across multiple activities', async ({ page })
   await clickButton(page, 'Record or edit attendance')
   await verifyPage(page, false)
 
+  await expect(
+    page.getByRole('heading', { level: 1, name: /^Record activity attendance for 2 activity sessions/ }),
+  ).toBeVisible()
+
   const englishLevel1Aborah = attendanceRow(page, 'Aborah, Cudmastarie', 'English level 1')
 
   const englishLevel2Aborah = attendanceRow(page, 'Aborah, Cudmastarie', 'English level 2')
@@ -136,7 +140,8 @@ test('a user can record attendance by residential location', async ({ page }) =>
 
   await expect(
     page.getByRole('heading', {
-      name: /Houseblock 1 - record or edit activity attendance/,
+      level: 1,
+      name: /^Record activity attendance for Houseblock 1 [A-Z][a-z]+, \d{1,2} [A-Z][a-z]+ \d{4} - AM$/,
     }),
   ).toBeVisible()
 

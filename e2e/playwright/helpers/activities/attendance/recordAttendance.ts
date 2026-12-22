@@ -21,6 +21,9 @@ const multipleActivityInstances = () => {
 
   englishLevel1.date = today()
   englishLevel2.date = today()
+  englishLevel1.activitySchedule.activity.id = getAttendanceSummary.find(
+    session => session.scheduledInstanceId === englishLevel1.id,
+  ).activityId
 
   englishLevel1.attendances[2].status = 'WAITING'
   englishLevel1.attendances[2].attendanceReason = null

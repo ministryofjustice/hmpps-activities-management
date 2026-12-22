@@ -160,3 +160,54 @@ describe('Views - Attendance list', () => {
     expect($('h2.govuk-heading-m').next('ul.govuk-list')).toHaveLength(0)
   })
 })
+
+describe('Views - Attendance list for multiple sessions', () => {
+  const njkEnv = registerNunjucks()
+
+  it.each([
+    ['Gardens', 'Gardens'],
+    [undefined, '3 activity sessions'],
+  ])('renders the activity name or session count with both captions inside the heading', (activityName, title) => {
+    const $ = cheerio.load(
+      njkEnv.render('pages/activities/record-attendance/attendance-list-multiple.njk', {
+        recordAttendanceJourney: { activityDate: '2023-02-02' },
+        selectedDate: '2023-02-02',
+        selectedSessions: ['AM', 'PM', 'ED'],
+        selectedTimePeriods: ['AM', 'PM'],
+        activityName,
+        sessionCount: 3,
+        attendanceRows: [],
+        attendanceSummary: { attendanceCount: 0 },
+      }),
+    )
+
+    const heading = $('h1.govuk-heading-xl.govuk-\\!-margin-bottom-4')
+    expect(heading).toHaveLength(1)
+    expect(heading.children('.govuk-caption-l')).toHaveLength(2)
+    expect(heading.find('.govuk-visually-hidden').text()).toBe('for')
+    expect(heading.text().replace(/\s+/g, ' ').trim()).toBe(
+      `Record activity attendance for ${title} Thursday, 2 February 2023 – AM and PM`,
+    )
+  })
+})
+
+describe('Views - Attendance by residential location', () => {
+  it('uses the location name without repeating the attendance caption', () => {
+    const $ = cheerio.load(
+      registerNunjucks().render(
+        'pages/activities/record-attendance/attend-all/select-people-by-residential-location.njk',
+        {
+          location: { name: 'Houseblock 1', children: [] },
+          activityDate: '2023-02-02',
+          timePeriodFilter: 'AM',
+          attendanceRows: [],
+          user: { roles: ['ROLE_ACTIVITY_HUB'] },
+        },
+      ),
+    )
+
+    expect($('h1').text().replace(/\s+/g, ' ').trim()).toBe(
+      'Record activity attendance for Houseblock 1 Thursday, 2 February 2023 - AM',
+    )
+  })
+})

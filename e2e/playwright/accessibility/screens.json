@@ -1073,7 +1073,7 @@
     "area": "activities/record-attendance",
     "view": "pages/activities/record-attendance/attend-all/select-people-by-residential-location",
     "route": "/activities/attendance/:journeyId/attend-all/select-people-by-residential-location?locationKey=Houseblock 1&sessionFilters=PM",
-    "heading": "Record activity attendance for Houseblock 1 - record or edit activity attendance",
+    "heading": "Record activity attendance for Houseblock 1",
     "status": "covered",
     "pageId": "select-people-by-residential-location-page"
   },
@@ -1100,7 +1100,7 @@
     "area": "activities/record-attendance",
     "view": "pages/activities/record-attendance/attendance-list-multiple",
     "route": "/activities/attendance/:journeyId/activities/attendance-list",
-    "heading": "Record attendance at 2 activity sessions",
+    "heading": "Record activity attendance for 2 activity sessions",
     "status": "covered",
     "pageId": "attendance-list-page"
   },
