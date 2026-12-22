@@ -112,7 +112,7 @@ describe('Template HTML escaping', () => {
       }),
     )
     expect($('main img')).toHaveLength(0)
-    expect($('h1').text()).toBe(payload)
+    expect($('h1').text().trim()).toBe(payload)
     expect($('.govuk-caption-xl').text()).toBe(payload)
     expect($('.govuk-radios__label').first().text().trim()).toBe(payload)
   })

@@ -8,6 +8,9 @@
 
 {% set pageTitle = "Activity location - Activities - DPS" %}
 {% set pageId = 'create-schedule-location-page' %}
+{% set pageHeading = 'Enter the new activity location' if session.req.routeContext.mode == 'edit' else 'Where does this activity take place?' %}
+{% set locationHint = 'If the location is not listed choose the relevant option so unlock lists can be filtered to show who is staying on the wing or leaving.' %}
+
 {% set jsBackLink = true %}
 
 {% set options = [{ value: '', text: '' }] %}
@@ -23,17 +26,20 @@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
             {{ activityJourneyCaption(createJourney) }}
-            <h1 class="govuk-heading-l">{{ 'Enter the new activity location' if session.req.routeContext.mode == 'edit' else 'Where does this activity take place?' }}</h1>
-
-            <p class='govuk-body'>
-                If the location is not listed choose the relevant option so unlock lists can be filtered to show who is staying on the wing or leaving.
-            </p>
 
             <form method="POST">
                 <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
                 {{ govukRadios({
                     id: "location-type",
                     name: "locationType",
+                    fieldset: {
+                        legend: {
+                            text: pageHeading,
+                            classes: "govuk-fieldset__legend--l",
+                            isPageHeading: true
+                        }
+                    },
+                    hint: { html: locationHint },
                     items: [
                         {
                             value: LocationType.OUT_OF_CELL,

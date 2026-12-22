@@ -263,8 +263,8 @@
                     {{ govukRadios({
                         fieldset: {
                             legend: {
-                                text: "Why did " + prisoner | formatName(NameFormatStyle.firstLast, false) + " not attend " + prisoner.activityName + " - " + prisoner.session + "?",
-                                classes: "govuk-visually-hidden"
+                                text: "Why did " + (prisoner | formatName(NameFormatStyle.firstLast, false)) + " not attend " + (prisoner.instances[0].activitySchedule.description + " - " + prisoner.instances[0].timeSlot if prisoner.instances | length == 1 else "the selected activities") + "?",
+                                classes: "govuk-body"
                             }
                         },
                         idPrefix: "notAttendedData-"  + prisonerIndex + "-notAttendedReason",

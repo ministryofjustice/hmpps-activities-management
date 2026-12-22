@@ -9,6 +9,19 @@
 
 {% set pageTitle = "Deallocation reason - Activities - DPS" %}
 {% set pageId = 'deallocation-reason-page' %}
+
+{% if deallocateAfterAllocationPath %}
+    {% if multipleActivitiesToRemove %}
+        {% set pageHeading = "Why are you taking them off " + (allocateJourney.activitiesToDeallocate | length) + " activities?" %}
+    {% else %}
+        {% set pageHeading = "Why are you taking them off this activity?" %}
+    {% endif %}
+{% elseif allocateJourney.inmates | length == 1 %}
+    {% set pageHeading = "Why are you taking " + allocateJourney.inmate.prisonerName + " off this activity?" %}
+{% else %}
+    {% set pageHeading = "Why are you taking " + (allocateJourney.inmates | length) + " people off this activity?" %}
+{% endif %}
+
 {% set jsBackLink = true %}
 
 {% set activityName = allocateJourney.activity.name if not multipleActivitiesToRemove else " activities" %}
@@ -18,19 +31,6 @@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
             <span class="govuk-caption-xl">{{ caption }}</span>
-            {% if deallocateAfterAllocationPath %}
-                {% if multipleActivitiesToRemove %}
-                    <h1 class="govuk-heading-l">Why are you taking them off {{ allocateJourney.activitiesToDeallocate | length }} activities?</h1>
-                {% else %}
-                    <h1 class="govuk-heading-l">Why are you taking them off this activity?</h1>
-                {% endif %}
-            {% else %}
-                {% if allocateJourney.inmates | length == 1 %}
-                    <h1 class="govuk-heading-l">Why are you taking {{ allocateJourney.inmate.prisonerName }} off this activity?</h1>
-                {% else %}
-                    <h1 class="govuk-heading-l">Why are you taking {{ allocateJourney.inmates | length }} people off this activity?</h1>
-                {% endif %}
-            {% endif %}
 
             <form method="POST">
                 <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
@@ -59,8 +59,9 @@
                 {{ govukRadios({
                     fieldset: {
                         legend: {
-                            text: "Select a deallocation reason",
-                            classes: "govuk-visually-hidden"
+                            text: pageHeading,
+                            classes: "govuk-fieldset__legend--l",
+                            isPageHeading: true
                         }
                     },
                     name: "deallocationReason",

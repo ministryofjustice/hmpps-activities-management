@@ -5,6 +5,12 @@
 
 {% set pageTitle = "Record attendance - Appointments - DPS" %}
 {% set pageId = 'appointment-edit-attendance-page' %}
+{% set pageHeading = "Change attendance details for " ~ (attendanceDetails.prisonerName | toTitleCase) %}
+{% set appointmentInfo  %}
+  <div class="govuk-inset-text" data-qa="summary">{{ attendanceDetails.appointmentName }} on {{ attendanceDetails.appointmentDate | toDate | formatDate }}</div>
+  <h2 class="govuk-heading-m">Did {{ attendanceDetails.prisonerName | toTitleCase }} attend {{ attendanceDetails.appointmentName }} on {{ attendanceDetails.appointmentDate | toDate | formatDate }}?</h2>
+{% endset %}
+
 {% set jsBackLink = true %}
 
 {% block content %}
@@ -12,14 +18,7 @@
         <div class="govuk-grid-column-two-thirds">
             <form method="POST">
                 <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
-
                 <span class="govuk-caption-l" data-qa="caption">{{ attendanceDetails.appointmentName }}</span>
-
-                <h1 class="govuk-heading-l">Change attendance details for {{ attendanceDetails.prisonerName | toTitleCase }}</h1>
-
-                <div class="govuk-inset-text" data-qa="summary">{{ attendanceDetails.appointmentName }} on {{ attendanceDetails.appointmentDate | toDate | formatDate }}</div>
-
-                <h2 class="govuk-heading-m">Did {{ attendanceDetails.prisonerName | toTitleCase }} attend {{ attendanceDetails.appointmentName }} on {{ attendanceDetails.appointmentDate | toDate | formatDate }}?</h2>
 
                 {{ govukRadios({
                   name: "attendanceOption",
@@ -40,7 +39,17 @@
                       value: "reset",
                       text: "Reset attendance record"
                     }
-                  ]
+                  ],
+                  fieldset: {
+                        legend: {
+                          text: pageHeading,
+                          classes: "govuk-fieldset__legend--l",
+                          isPageHeading: true
+                      }
+                  },
+                  hint: {
+                      html: appointmentInfo
+                  }
                 }) }}
 
                 {{ govukButton({

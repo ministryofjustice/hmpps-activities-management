@@ -13,7 +13,6 @@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
             {{ activityJourneyCaption(createJourney) }}
-            <h1 class="govuk-heading-l">Does this activity run on bank holidays?</h1>
             <form method="POST">
                 <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
                       {% if session.req.routeContext.mode == 'edit' %}
@@ -24,6 +23,13 @@
                 {{ govukRadios({
                     classes: "govuk-radios--inline",
                     name: "runsOnBankHoliday",
+                    fieldset: {
+                        legend: {
+                            text: "Does this activity run on bank holidays?",
+                            classes: "govuk-fieldset__legend--l",
+                            isPageHeading: true
+                        }
+                    },
                     items: [
                         {
                             value: "yes",
