@@ -156,7 +156,8 @@
     "qs": "^6.17.2",
     "openapi-typescript": {
       "typescript": "$typescript"
-    }
+    },
+    "parse5": "^8.1.1"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
