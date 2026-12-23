@@ -54,6 +54,7 @@ export default class ActivitiesRoutes {
       filterItems: filterItems(categories, filterValues, asString(locationId), locationTypeFilter),
       selectedSessions: filterValues.sessionFilters,
       activityRows: activities,
+      selectableSessionCount: activities.filter(a => a.allowSelection).length,
       locations: uniqueLocations
         .filter(l => l.locationType !== 'BOX')
         .filter(l => activitiesLocationList.includes(l.code)),

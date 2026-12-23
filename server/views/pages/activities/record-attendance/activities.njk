@@ -27,7 +27,8 @@
 
         <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-                <span class="govuk-caption-l">Record activity attendance</span>
+                <span class="govuk-caption-l">Record activity attendancedrdtrd</span>
+                <span class="govuk-visually-hidden">for {{ activityDate | formatDate('EEEE, d MMMM yyyy') }}</span>
                 <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Find an activity to record or edit attendance</h1>
                 <span class="govuk-caption-m govuk-!-margin-bottom-4">
                     {{ activityDate | formatDate }}
@@ -44,6 +45,8 @@
                     <li><a href="activities/uncancel-multiple?date={{ activityDate | toDateString }}{{ filterParams }}" class="govuk-!-display-inline-block govuk-!-margin-bottom-3 govuk-link govuk-!-font-size-19">Uncancel sessions that have been cancelled</a></li>
                     {% endif %}
                 </ul>
+
+                <span class="govuk-heading-s govuk-!-margin-bottom-4">Showing {{ selectableSessionCount }} sessions</span>
 
                 {{ searchBar({
                     inputParams: {

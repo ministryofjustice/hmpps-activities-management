@@ -60,8 +60,13 @@
     {% endif %}
 
     {% set rows = [] %}
+    {% set selectableSessionCount = 0 %}
     {% for activity in activities %}
         {% set activityLocation = showLocation(user.externalActivitiesRolledOut, activity, makeCapitals = true) %}
+
+        {% if activity.allowSelection %}
+            {% set selectableSessionCount = selectableSessionCount + 1 %}
+        {% endif %}
 
         {% if activityDateString == todayDateString %}
             {% set scheduledCount = activity.attendanceSummary.attendees or 0 %}
@@ -148,7 +153,7 @@
         idPrefix: 'activities',
         type: 'check',
         selectAllAvailable: selectAllAvailable,
-        caption: "(" + activities.length + ") sessions",
+        caption: "(" + selectableSessionCount + ") Activity sessions",
         captionClasses: "govuk-visually-hidden",
         name: 'selectedInstanceIds',
         head: [
