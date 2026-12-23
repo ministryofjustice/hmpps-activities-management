@@ -16,7 +16,7 @@
     "lint:fix": "eslint . --cache --max-warnings 0 --fix",
     "typecheck": "tsc  && tsc -p e2e",
     "test": "NODE_ENV=unit-test TZ=utc NODE_OPTIONS=\"--max_old_space_size=4096 --experimental-vm-modules\" jest --runInBand --detectOpenHandles --collectCoverage=true --testPathPatterns='(server|frontend)/.*'",
-    "test:ci": "jest --runInBand",
+    "test:ci": "NODE_ENV=unit-test TZ=utc NODE_OPTIONS=\"--experimental-vm-modules\" jest --runInBand",
     "security_audit": "better-npm-audit audit",
     "clean": "rm -rf dist node_modules",
     "rebuild": "npm run clean && npm i && npm run build",
