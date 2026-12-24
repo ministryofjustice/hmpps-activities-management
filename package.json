@@ -16,7 +16,7 @@
     "lint:fix": "eslint . --cache --max-warnings 0 --fix",
     "typecheck": "tsc  && tsc -p e2e",
     "test": "NODE_ENV=unit-test TZ=utc NODE_OPTIONS=\"--max_old_space_size=4096 --experimental-vm-modules\" jest --runInBand --detectOpenHandles --collectCoverage=true --testPathPatterns='(server|frontend)/.*'",
-    "test:ci": "jest --runInBand",
+    "test:ci": "NODE_ENV=unit-test TZ=utc NODE_OPTIONS=\"--experimental-vm-modules\" jest --runInBand",
     "security_audit": "better-npm-audit audit",
     "clean": "rm -rf dist node_modules",
     "rebuild": "npm run clean && npm i && npm run build",
@@ -92,7 +92,7 @@
     "@jgoz/esbuild-plugin-typecheck": "^5.0.0",
     "@ministryofjustice/eslint-config-hmpps": "1.0.4",
     "@playwright/test": "1.66.1",
-    "@tsconfig/node24": "24.0.6",
+    "@tsconfig/node26": "^26.0.2",
     "@types/bunyan": "^1.8.11",
     "@types/bunyan-format": "^0.2.9",
     "@types/compression": "^1.8.1",
@@ -135,7 +135,7 @@
     "sinon": "^22.1.0",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "wait-on": "9.5.1"
   },
   "overrides": {
@@ -153,7 +153,11 @@
     "@actions/http-client": "^3.0.2",
     "undici": "^8.14.1",
     "brace-expansion": "^5.1.6",
-    "qs": "^6.17.2"
+    "qs": "^6.17.2",
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    },
+    "parse5": "^8.1.1"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
