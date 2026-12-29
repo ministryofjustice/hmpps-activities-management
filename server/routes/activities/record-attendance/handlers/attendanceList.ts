@@ -135,8 +135,7 @@ export default class AttendanceListRoutes {
   GET_ATTENDANCES = async (req: Request, res: Response): Promise<void> => {
     const { user } = res.locals
     const { searchTerm } = req.query
-    const { selectedInstanceIds, locationTypeFilter, returnUrl, sessionFilters } =
-      req.journeyData.recordAttendanceJourney
+    const { selectedInstanceIds, returnUrl, sessionFilters } = req.journeyData.recordAttendanceJourney
 
     const instances = await this.activitiesService.getScheduledActivities(
       convertToNumberArray(selectedInstanceIds),
@@ -182,22 +181,20 @@ export default class AttendanceListRoutes {
         }))
     })
 
-    let locationName
-
-    if (locationTypeFilter === 'OUT_OF_CELL') {
-      const locations = _.uniq(instances.map(instance => instance.activitySchedule.internalLocation?.description))
-      locationName = locations.length === 1 ? locations[0] : undefined
-    }
-
-    const numActivities = new Set(instances.map(instance => instance.activitySchedule.activity.summary)).size
+    const firstActivity = instances[0].activitySchedule.activity
+    const isSameActivity = instances.every(instance => instance.activitySchedule.activity.id === firstActivity.id)
+    const selectedTimePeriods = Object.values(TimeSlot).filter(timeSlot =>
+      instances.some(instance => instance.timeSlot === timeSlot),
+    )
 
     res.render('pages/activities/record-attendance/attendance-list-multiple', {
       attendanceRows,
-      numActivities,
+      activityName: isSameActivity ? firstActivity.summary : undefined,
+      sessionCount: instances.length,
       attendanceSummary: getAttendanceSummary(attendanceRows.flatMap(row => row.attendance)),
       selectedDate: instances[0].date,
       selectedSessions: Object.values(TimeSlot).filter(timeSlot => sessionFilters.includes(timeSlot)),
-      locationName,
+      selectedTimePeriods,
       returnUrl,
     })
   }

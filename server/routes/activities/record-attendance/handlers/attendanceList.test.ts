@@ -220,6 +220,7 @@ describe('Route Handlers - Attendance List', () => {
     activitySchedule: {
       id: 2,
       activity: {
+        id: 10,
         summary: 'Maths level 1',
         inCell: false,
         paid: true,
@@ -491,6 +492,7 @@ describe('Route Handlers - Attendance List', () => {
       activitySchedule: {
         id: 2,
         activity: {
+          id: 20,
           summary: 'Maths level 2',
           inCell: false,
           paid: true,
@@ -658,7 +660,7 @@ describe('Route Handlers - Attendance List', () => {
             userMap: undefined,
           },
         ],
-        numActivities: 2,
+        sessionCount: 2,
         attendanceSummary: {
           attendanceCount: 5,
           attended: 2,
@@ -670,6 +672,7 @@ describe('Route Handlers - Attendance List', () => {
         },
         selectedDate: instanceA.date,
         selectedSessions: ['AM', 'PM'],
+        selectedTimePeriods: ['AM', 'PM'],
       })
     })
 
@@ -714,7 +717,7 @@ describe('Route Handlers - Attendance List', () => {
             userMap: undefined,
           },
         ],
-        numActivities: 2,
+        sessionCount: 2,
         attendanceSummary: {
           attendanceCount: 2,
           attended: 0,
@@ -726,7 +729,58 @@ describe('Route Handlers - Attendance List', () => {
         },
         selectedDate: instanceA.date,
         selectedSessions: ['AM', 'PM'],
+        selectedTimePeriods: ['AM', 'PM'],
       })
+    })
+
+    it('uses the activity name and actual time periods even when no attendees match the search', async () => {
+      req.query.searchTerm = 'no matching attendees'
+      req.journeyData.recordAttendanceJourney.sessionFilters = ['AM', 'PM', 'ED']
+      const afternoonInstance = {
+        ...instanceB,
+        activitySchedule: instanceA.activitySchedule,
+      }
+      when(activitiesService.getScheduledActivities)
+        .calledWith([1, 2], res.locals.user)
+        .mockResolvedValue([instanceA, afternoonInstance])
+
+      await handler.GET_ATTENDANCES(req, res)
+
+      expect(res.render).toHaveBeenCalledWith(
+        'pages/activities/record-attendance/attendance-list-multiple',
+        expect.objectContaining({
+          activityName: 'Maths level 1',
+          attendanceRows: [],
+          selectedSessions: ['AM', 'PM', 'ED'],
+          selectedTimePeriods: ['AM', 'PM'],
+        }),
+      )
+    })
+
+    it('counts each selected session when the selection includes different activities with the same name', async () => {
+      req.journeyData.recordAttendanceJourney.selectedInstanceIds = ['1', '2', '3']
+      const sameNameInstance = {
+        ...instanceB,
+        activitySchedule: {
+          ...instanceB.activitySchedule,
+          activity: { ...instanceB.activitySchedule.activity, summary: instanceA.activitySchedule.activity.summary },
+        },
+      }
+      const secondInstanceOfFirstActivity = { ...instanceA, id: 3, timeSlot: TimeSlot.PM }
+      when(activitiesService.getScheduledActivities)
+        .calledWith([1, 2, 3], res.locals.user)
+        .mockResolvedValue([instanceA, sameNameInstance, secondInstanceOfFirstActivity])
+
+      await handler.GET_ATTENDANCES(req, res)
+
+      expect(res.render).toHaveBeenCalledWith(
+        'pages/activities/record-attendance/attendance-list-multiple',
+        expect.objectContaining({
+          activityName: undefined,
+          sessionCount: 3,
+          selectedTimePeriods: ['AM', 'PM'],
+        }),
+      )
     })
 
     it('should attend instances', async () => {
