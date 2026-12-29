@@ -217,7 +217,6 @@ describe('Route Handlers - Activities', () => {
         activityDate: date,
         now: expect.any(Date),
         selectedSessions: ['PM', 'ED'],
-        selectableSessionCount: 1,
         activityRows: [
           {
             ...attendanceSummaryResponse[0],
@@ -268,7 +267,6 @@ describe('Route Handlers - Activities', () => {
         activityDate: date,
         now: expect.any(Date),
         selectedSessions: ['AM', 'PM'],
-        selectableSessionCount: 1,
         activityRows: [
           {
             ...attendanceSummaryResponse[1],
@@ -331,7 +329,6 @@ describe('Route Handlers - Activities', () => {
         activityDate: date,
         now: expect.any(Date),
         selectedSessions: ['AM', 'PM'],
-        selectableSessionCount: 1,
         activityRows: [
           {
             ...attendanceSummaryResponse[1],
@@ -395,7 +392,6 @@ describe('Route Handlers - Activities', () => {
         activityDate: date,
         now: expect.any(Date),
         selectedSessions: ['AM', 'PM'],
-        selectableSessionCount: 1,
         activityRows: [
           {
             ...attendanceSummaryResponse[1],

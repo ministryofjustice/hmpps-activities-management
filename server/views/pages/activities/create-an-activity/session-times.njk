@@ -50,6 +50,7 @@
                                     html: timePicker({
                                         id: 'startTimes-' + week + '-' + customSlot.dayOfWeek + '-' + customSlot.timeSlot,
                                         name: 'startTimes[' + week + '-' + customSlot.dayOfWeek + '-' + customSlot.timeSlot + ']',
+                                        accessibleLabelPrefix: (customSlot.dayOfWeek | title) + ' ' + customSlot.timeSlot + ' start time',
                                         renderedErrorMessage: validationErrors | findError('startTimes-' + week + '-' + customSlot.dayOfWeek + '-' + customSlot.timeSlot),
                                         validationErrors: validationErrors,
                                         formResponses: formResponses.startTimes[week + '-' + customSlot.dayOfWeek + '-' + customSlot.timeSlot] or formattedStart
@@ -59,6 +60,7 @@
                                     html: timePicker({
                                         id: 'endTimes-' + week + '-' + customSlot.dayOfWeek + '-' + customSlot.timeSlot,
                                         name: 'endTimes[' + week + '-' + customSlot.dayOfWeek + '-' + customSlot.timeSlot + ']',
+                                        accessibleLabelPrefix: (customSlot.dayOfWeek | title) + ' ' + customSlot.timeSlot + ' end time',
                                         renderedErrorMessage: validationErrors | findError('endTimes-' + week + '-' + customSlot.dayOfWeek + '-' + customSlot.timeSlot),
                                         validationErrors: validationErrors,
                                         formResponses: formResponses.endTimes[week + '-' + customSlot.dayOfWeek + '-' + customSlot.timeSlot] or formattedFinish
