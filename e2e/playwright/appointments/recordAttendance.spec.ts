@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, Page, test } from '@playwright/test'
 
 import stubs from '../../../integration_tests/mockApis/stubs'
 import { resetStubs } from '../../../integration_tests/mockApis/wiremock'
@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await signIn(page)
 })
 
-test('a user can record and edit appointment attendance', async ({ page }) => {
+const openAppointmentSelection = async (page: Page): Promise<void> => {
   await page.goto('/appointments')
   await verifyPage(page, true)
 
@@ -25,6 +25,46 @@ test('a user can record and edit appointment attendance', async ({ page }) => {
   await clickButton(page, 'Continue')
 
   await expectPage(page, 'Find an appointment to record or edit attendance', true)
+}
+
+test('a user can clear selected appointments using the keyboard without submitting', async ({ page }) => {
+  await openAppointmentSelection(page)
+
+  const form = page.locator('#filter-form')
+  const appointments = form.getByRole('table')
+  const gym = appointments.getByRole('checkbox', { name: 'Select Gym', exact: true })
+  const chaplaincy = appointments.getByRole('checkbox', { name: 'Select Chaplaincy', exact: true })
+  const toolbar = form.getByRole('toolbar', { includeHidden: true })
+  const clear = toolbar.getByRole('button', { name: 'Clear', exact: true })
+
+  await expect(toolbar).toBeHidden()
+  await chaplaincy.focus()
+  await page.keyboard.press('Space')
+  await expect(chaplaincy).toBeChecked()
+  await expect(gym).not.toBeChecked()
+  await expect(toolbar).toBeVisible()
+
+  const selectionUrl = page.url()
+  await form.evaluate(element => {
+    element.addEventListener('submit', () => {
+      element.setAttribute('data-submitted', 'true')
+    })
+  })
+
+  await appointments.getByRole('link').last().focus()
+  await page.keyboard.press('Tab')
+  await expect(clear).toBeFocused()
+  await page.keyboard.press('Enter')
+
+  await expect(appointments.getByRole('checkbox', { checked: true })).toHaveCount(0)
+  await expect(toolbar).toBeHidden()
+  await expect(gym).toBeFocused()
+  await expect(form).not.toHaveAttribute('data-submitted', 'true')
+  await expect(page).toHaveURL(selectionUrl)
+})
+
+test('a user can record and edit appointment attendance', async ({ page }) => {
+  await openAppointmentSelection(page)
 
   await page.getByRole('checkbox', { name: 'Select Gym' }).check()
 

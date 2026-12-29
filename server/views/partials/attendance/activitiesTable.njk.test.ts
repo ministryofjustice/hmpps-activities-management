@@ -34,10 +34,10 @@ describe('Activities table macro', () => {
     compiledTemplate = compile(view, njkEnv)
   })
 
-  const render = (roles: string[] = [], activityDate = new Date('2026-08-22')) =>
+  const render = (roles: string[] = [], activityDate = new Date('2026-08-22'), activities = [activity]) =>
     cheerio.load(
       compiledTemplate.render({
-        activities: [activity],
+        activities,
         activityDate,
         filterParams: '',
         now: new Date('2026-08-22'),
@@ -46,6 +46,22 @@ describe('Activities table macro', () => {
         user: { externalActivitiesRolledOut: false },
       }),
     )
+
+  it('should count all displayed sessions in the page heading and caption without making every row selectable', () => {
+    const $ = cheerio.load(
+      njkEnv.render('pages/activities/record-attendance/activities.njk', {
+        activityRows: [activity, { ...activity, scheduledInstanceId: 2, allowSelection: false }],
+        activityDate: new Date('2026-08-22'),
+        now: new Date('2026-08-22'),
+        user: { roles: [], externalActivitiesRolledOut: false },
+      }),
+    )
+
+    expect($('.govuk-heading-s').first().text()).toBe('Showing 2 sessions')
+    expect($('caption').text()).toBe('(2) Activity sessions')
+    expect($('tbody tr')).toHaveLength(2)
+    expect($('tbody input[type="checkbox"][name="selectedInstanceIds"]')).toHaveLength(1)
+  })
 
   it('should not render select all for users without the Activity Hub role', () => {
     const $ = render()

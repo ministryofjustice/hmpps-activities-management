@@ -45,7 +45,7 @@
                         errorMessage: params.validationErrors | findError(params.id + '-hour'),
                         items: hours | toTimeItems(params.formResponses['hour']),
                         attributes: {
-                            'aria-label': 'Hour'
+                            'aria-label': params.accessibleLabelPrefix + ' hour' if params.accessibleLabelPrefix else 'Hour'
                         }
                     }) }}
                 </div>
@@ -61,7 +61,7 @@
                         classes: "govuk-input--width-20",
                         items: minutes | toTimeItems(params.formResponses['minute']),
                         attributes: {
-                            'aria-label': 'Minute'
+                            'aria-label': params.accessibleLabelPrefix + ' minute' if params.accessibleLabelPrefix else 'Minute'
                         }
                     }) }}
                 </div>
