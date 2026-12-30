@@ -4,7 +4,8 @@
   .scrollable-table {
     overflow-x: auto;
 
-    &:has(> .sticky-header) {
+    &:has(> .sticky-header),
+     .sticky-select > & {
       max-block-size: 70vh;
     }
 

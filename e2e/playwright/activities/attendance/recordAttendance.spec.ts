@@ -86,6 +86,20 @@ test('a user can record attendance across multiple activities', async ({ page })
   await expect.poll(() => scrollableTable.evaluate(container => container.scrollLeft)).toBeGreaterThan(0)
   await expect.poll(() => page.locator('html').evaluate(html => html.scrollLeft)).toBe(0)
 
+  await page.setViewportSize({ width: 320, height: 320 })
+  await scrollableTable.press('PageDown')
+  await expect.poll(() => scrollableTable.evaluate(container => container.scrollTop)).toBeGreaterThan(0)
+
+  const headerRow = scrollableTable.getByRole('row').first()
+  await expect
+    .poll(() =>
+      headerRow.evaluate(row => {
+        const scrollport = row.closest('[role="region"]')
+        return row.getBoundingClientRect().top - scrollport.getBoundingClientRect().top
+      }),
+    )
+    .toBeCloseTo(0, 0)
+
   await page.setViewportSize({ width: 1280, height: 720 })
   await expect(scrollableTable).toHaveCount(0)
 

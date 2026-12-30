@@ -55,8 +55,9 @@
         </ul>
       </div>
       <div class="govuk-grid-column-two-thirds">
-
-        <h2 class="govuk-heading-s govuk-!-margin-bottom-4">Showing {{ activityRows | length }} sessions</h2>
+        {% if hasCancelledSessionsToday %}
+          <h2 class="govuk-heading-s govuk-!-margin-bottom-4">Showing {{ activityRows | length }} sessions</h2>
+        {% endif %}
 
         {{
           searchBar({
