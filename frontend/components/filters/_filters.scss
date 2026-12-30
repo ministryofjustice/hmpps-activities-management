@@ -55,3 +55,48 @@
     max-width: 300px;
   }
 }
+
+.moj-filter-layout__flex {
+  &.moj-filter-layout {
+    display: flex;
+  }
+  &.moj-filter-layout__filter {
+    display: contents;
+  }
+}
+
+
+.moj-filter-layout__content {
+  overflow-x: visible;
+  overflow: visible;
+}
+
+.moj-filter {
+  min-width: 340px;
+  margin-right: 40px;
+}
+
+@include govuk-media-query($media-type: screen) {
+  .moj-filter-layout__flex > .moj-filter-layout__content {
+    min-width: 0;
+  }
+}
+
+@include govuk-media-query($until: desktop, $media-type: screen) {
+  .moj-filter-layout__flex.moj-filter-layout {
+    display: block;
+
+    .moj-filter {
+      min-width: 0;
+      margin-right: 0;
+    }
+
+    .moj-filter .govuk-select {
+      max-width: min(300px, 100%);
+    }
+
+    .moj-action-bar__filter {
+      float: none;
+    }
+  }
+}

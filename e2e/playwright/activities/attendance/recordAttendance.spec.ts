@@ -63,6 +63,46 @@ test('a user can record attendance across multiple activities', async ({ page })
   await clickButton(page, 'Continue')
   await verifyPage(page, false)
 
+  await page.setViewportSize({ width: 320, height: 900 })
+
+  const showFilter = page.getByRole('button', { name: 'Show filter' })
+  await expect
+    .poll(() =>
+      showFilter.evaluate(button => {
+        const { left, right } = button.getBoundingClientRect()
+        return left >= 0 && right <= button.ownerDocument.documentElement.clientWidth
+      }),
+    )
+    .toBe(true)
+  await showFilter.click()
+  await expect(page.getByRole('radio', { name: 'All locations' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Apply filters' }).last()).toBeVisible()
+  await page.getByRole('button', { name: 'Close', exact: true }).click()
+  await expect(showFilter).toBeFocused()
+
+  const scrollableTable = page.getByRole('region', { name: /Scrollable table: .*Activity sessions/ })
+  await scrollableTable.focus()
+  await scrollableTable.press('ArrowRight')
+  await expect.poll(() => scrollableTable.evaluate(container => container.scrollLeft)).toBeGreaterThan(0)
+  await expect.poll(() => page.locator('html').evaluate(html => html.scrollLeft)).toBe(0)
+
+  await page.setViewportSize({ width: 320, height: 320 })
+  await scrollableTable.press('PageDown')
+  await expect.poll(() => scrollableTable.evaluate(container => container.scrollTop)).toBeGreaterThan(0)
+
+  const headerRow = scrollableTable.getByRole('row').first()
+  await expect
+    .poll(() =>
+      headerRow.evaluate(row => {
+        const scrollport = row.closest('[role="region"]')
+        return row.getBoundingClientRect().top - scrollport.getBoundingClientRect().top
+      }),
+    )
+    .toBeCloseTo(0, 0)
+
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await expect(scrollableTable).toHaveCount(0)
+
   const englishLevel1 = page.getByRole('row').filter({ hasText: 'English level 1' })
 
   const englishLevel2 = page.getByRole('row').filter({ hasText: 'English level 2' })
