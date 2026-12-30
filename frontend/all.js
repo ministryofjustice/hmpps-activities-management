@@ -10,6 +10,7 @@ import AppointmentEndDate from './components/appointment-end-date/end-date'
 import SelectAllLink from './components/select-all-link/select-all-link'
 import FormSpinner from './components/form-spinner/form-spinner'
 import BrowserBackRedirect from './components/browser-back-redirect/browser-back-redirect'
+import makeTableScrollable from './components/scrollable-table/scrollable-table'
 
 function initAll() {
   var $backLinks = document.querySelectorAll('[class*=js-backlink]')
@@ -56,6 +57,8 @@ function initAll() {
   nodeListForEach($filters, function ($filter) {
     new ListFilter($filter)
   })
+
+  document.querySelectorAll('main table.govuk-table').forEach(makeTableScrollable)
 
   var $appointmentEndDates = document.querySelectorAll('[data-module="appointment-end-date"]')
   nodeListForEach($appointmentEndDates, function ($appointmentEndDate) {

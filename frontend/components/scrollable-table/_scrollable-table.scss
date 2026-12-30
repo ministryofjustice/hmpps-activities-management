@@ -1,0 +1,17 @@
+@use 'govuk-frontend/dist/govuk' as *;
+
+@media screen {
+  .scrollable-table {
+    overflow-x: auto;
+
+    &:has(> .sticky-header),
+     .sticky-select > & {
+      max-block-size: 70vh;
+    }
+
+    &:focus-visible {
+      outline: $govuk-focus-width solid govuk-functional-colour(focus-text);
+      box-shadow: 0 0 0 ($govuk-focus-width * 2) govuk-functional-colour(focus);
+    }
+  }
+}
