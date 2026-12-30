@@ -20,26 +20,6 @@
   }
 }
 
-.moj-filter-layout__flex {
-  &.moj-filter-layout {
-    display: flex;
-  }
-  &.moj-filter-layout__filter {
-    display: contents;
-  }
-}
-
-
-.moj-filter-layout__content {
-  overflow-x: visible;
-  overflow: visible;
-}
-
-.moj-filter {
-  min-width: 340px;
-  margin-right: 40px;
-}
-
 @include govuk-media-query($media-type: print) {
   .movement-list {
     .govuk-heading-l {

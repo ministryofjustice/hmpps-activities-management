@@ -58,7 +58,7 @@ describe('Activities table macro', () => {
     )
 
     expect($('.govuk-heading-s').first().text()).toBe('Showing 2 sessions')
-    expect($('caption').text()).toBe('(2) Activity sessions')
+    expect($('caption').text()).toBe('Activity sessions')
     expect($('tbody tr')).toHaveLength(2)
     expect($('tbody input[type="checkbox"][name="selectedInstanceIds"]')).toHaveLength(1)
   })

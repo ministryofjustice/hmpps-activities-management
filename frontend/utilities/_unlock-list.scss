@@ -7,13 +7,24 @@
 
   #unlock-list-table {
     margin-bottom: 10px;
+
+    @media screen {
+      overflow-wrap: anywhere;
+    }
+
+    @media print {
+      table-layout: fixed;
+    }
   }
 
   .unlock-list-event {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    overflow: hidden;
+
+    @media print {
+      overflow: hidden;
+    }
   }
 
   .print-columns {
@@ -24,7 +35,10 @@
 
   .event-details {
     flex-shrink: 1;
-    overflow: hidden;
+
+    @media print {
+      overflow: hidden;
+    }
   }
 
   .checkbox-container {
