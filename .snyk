@@ -1,5 +1,13 @@
 # Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
-version: v1.25.1
-# ignores vulnerabilities until expiry date; change duration by modifying expiry date
-ignore: {}
-patch: {}
+ version: v1.25.1
+ # ignores vulnerabilities until expiry date; change duration by modifying expiry date
+ ignore:
+   SNYK-JS-SUPERAGENT-23787350:
+     - '*':
+         reason: >-
+           No fixed version (forwardemail/superagent#1869). Only
+           Proxy-Authorization leaks cross-origin; not used. Used via
+           hmpps-rest-client for trusted internal APIs and supertest in tests.
+         expires: 2027-01-31T00:00:00.000Z
+         created: 2026-12-30T17:12:49.502Z
+ patch: {}
